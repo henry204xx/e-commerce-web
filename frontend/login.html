@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Nimonspedia</title>
+    <link rel="icon" type="image/x-icon" href="/public/favicon.ico">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/login.css">
+</head>
+<body>
+    <main class="login-page">
+        <div class="container">
+            <div class="page-brand">
+                <div class="brand-logo">
+                    <h1>Nimonspedia</h1>
+                </div>
+            </div>
+            <div class="login-container">
+                <aside class="login-illustration">
+                    <div class="illustration-content">
+                        <img src="public/images/ado.jpeg" alt="Login Illustration">
+                        <h2>Selamat Datang Kembali!</h2>
+                        <p>Masuk untuk melanjutkan berbelanja atau mengelola toko Anda</p>
+                    </div>
+                </aside>
+
+                <section class="login-form-container">
+                    <div class="login-box">
+                        <header class="form-header">
+                            <h1>Masuk</h1>
+                            <p class="subtitle">Masuk ke akun Nimonspedia Anda</p>
+                        </header>
+
+                        <form id="loginForm" method="post" action="/login">
+                            <div class="form-group">
+                                <label for="email">Email <span class="required">*</span></label>
+                                <input type="email" id="email" name="email" placeholder="Contoh: nama@email.com" autocomplete="email" maxlength="255" required>
+                                <div class="field-error" id="email-error"></div>
+                                <div class="field-success" id="email-success"></div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="password">Kata Sandi <span class="required">*</span></label>
+                                <div class="password-input-wrapper">
+                                    <input type="password" id="password" name="password" placeholder="Minimal 8 karakter (huruf besar, kecil, angka, simbol)" autocomplete="current-password" maxlength="255" required>
+                                    <button type="button" class="toggle-password" tabindex="-1" aria-label="Toggle password visibility">
+                                        <svg class="eye-open" width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                            <path d="M10 4C5 4 1.73 7.11 1 10c.73 2.89 4 6 9 6s8.27-3.11 9-6c-.73-2.89-4-6-9-6zm0 10c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zm0-6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/>
+                                        </svg>
+                                        <svg class="eye-closed hidden" width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                            <path d="M10 4c5 0 8.27 3.11 9 6-0.18 0.71-0.55 1.58-1.09 2.5l-1.42-1.42C16.82 10.42 17 9.75 17 10c-0.73 2.89-4 6-9 6-1.35 0-2.62-0.26-3.77-0.72l-1.48-1.48C3.5 12.62 4 11.35 4 10c0.73-2.89 4-6 9-6m0 10c0.37 0 0.72-0.07 1.05-0.18l-1.42-1.42c-0.88 0.22-1.77-0.22-2.12-1.05l-1.42-1.42C5.93 9.28 6 9.63 6 10c0 2.21 1.79 4 4 4M2 1.27l2.28 2.28C3.08 4.42 2.12 5.64 1 10c0.73 2.89 4 6 9 6 1.55 0 3.03-0.3 4.38-0.84l0.42 0.42L17.73 19 19 17.73 3.27 2 2 1.27z"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                                <div class="field-error" id="password-error"></div>
+                                <div class="field-success" id="password-success"></div>
+                            </div>
+
+                            <button type="submit" id="submitBtn" class="btn-primary">
+                                <span>Masuk</span>
+                            </button>
+                        </form>
+
+                        <footer class="form-footer">
+                            <p>Belum punya akun? <a href="/register">Daftar Di Sini</a></p>
+                        </footer>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">© 2025, Nimonspedia LLC</footer>
+
+    <div id="app-toast" class="app-toast" role="alert" aria-live="assertive" aria-atomic="true">
+        <span class="app-toast__message"></span>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script>
+        (function() {
+            'use strict';
+
+            const backendBaseUrl = API_BASE_URL.replace(/\/api$/, '');
+
+            function showToast(message, type = 'error') {
+                const toast = document.getElementById('app-toast');
+                const messageEl = toast.querySelector('.app-toast__message');
+
+                toast.classList.remove('app-toast--success', 'app-toast--error');
+
+                if (type === 'success') {
+                    toast.classList.add('app-toast--success');
+                } else {
+                    toast.classList.add('app-toast--error');
+                }
+
+                messageEl.textContent = message;
+                toast.classList.add('app-toast--visible');
+
+                setTimeout(() => {
+                    toast.classList.remove('app-toast--visible');
+                }, 5000);
+            }
+
+            fetch(API_BASE_URL + '/user/me', {
+                method: 'GET',
+                credentials: 'include',
+                headers: {
+                    'Accept': 'application/json'
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success && data.data.user) {
+                    const user = data.data.user;
+                    showToast('Anda sudah login sebagai ' + user.name, 'error');
+
+                    setTimeout(() => {
+                        if (user.role === 'SELLER') {
+                            window.location.href = '/seller-dashboard.html';
+                        } else {
+                            window.location.href = '/index.html';
+                        }
+                    }, 1500);
+                }
+            })
+            .catch(error => {
+                console.log('User not authenticated, showing login form');
+            });
+
+            function isValidEmail(email) {
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                return emailRegex.test(email);
+            }
+
+            function isValidPassword(password) {
+                const minLength = password.length >= 8;
+                const hasUpperCase = /[A-Z]/.test(password);
+                const hasLowerCase = /[a-z]/.test(password);
+                const hasNumber = /[0-9]/.test(password);
+                const hasSymbol = /[^A-Za-z0-9]/.test(password);
+
+                return minLength && hasUpperCase && hasLowerCase && hasNumber && hasSymbol;
+            }
+
+            function showFieldError(fieldId, message) {
+                const input = document.getElementById(fieldId);
+                const errorDiv = document.getElementById(fieldId + '-error');
+                const successDiv = document.getElementById(fieldId + '-success');
+
+                input.classList.remove('success');
+                input.classList.add('error');
+                errorDiv.textContent = message;
+                errorDiv.classList.add('show');
+                successDiv.classList.remove('show');
+            }
+
+            function clearFieldError(fieldId) {
+                const input = document.getElementById(fieldId);
+                const errorDiv = document.getElementById(fieldId + '-error');
+
+                input.classList.remove('error');
+                errorDiv.classList.remove('show');
+                errorDiv.textContent = '';
+            }
+
+            function showFieldSuccess(fieldId) {
+                const input = document.getElementById(fieldId);
+                const successDiv = document.getElementById(fieldId + '-success');
+                const errorDiv = document.getElementById(fieldId + '-error');
+
+                input.classList.remove('error');
+                input.classList.add('success');
+                errorDiv.classList.remove('show');
+                successDiv.classList.add('show');
+            }
+
+            const loginForm = document.getElementById('loginForm');
+            if (loginForm) {
+                loginForm.action = backendBaseUrl + '/login';
+            }
+
+            const params = new URLSearchParams(window.location.search);
+            const error = params.get('error');
+            if (error) {
+                let errorMessage = decodeURIComponent(error);
+
+                if (errorMessage.includes('Validasi gagal') || errorMessage.includes('validation')) {
+                    errorMessage = 'Data yang Anda masukkan tidak valid. Periksa kembali email dan password Anda.';
+                } else if (errorMessage.includes('Email atau password salah') || errorMessage.includes('Invalid credentials')) {
+                    errorMessage = 'Email atau password yang Anda masukkan salah. Silakan coba lagi.';
+                } else if (errorMessage.includes('kesalahan')) {
+                    errorMessage = 'Terjadi kesalahan saat login. Silakan coba lagi.';
+                }
+
+                showToast(errorMessage, 'error');
+
+                window.history.replaceState({}, document.title, window.location.pathname);
+            }
+
+            const togglePasswordBtn = document.querySelector('.toggle-password');
+            if (togglePasswordBtn) {
+                togglePasswordBtn.addEventListener('click', function() {
+                    const passwordInput = document.getElementById('password');
+                    const eyeOpen = this.querySelector('.eye-open');
+                    const eyeClosed = this.querySelector('.eye-closed');
+
+                    if (passwordInput.type === 'password') {
+                        passwordInput.type = 'text';
+                        eyeOpen.classList.add('hidden');
+                        eyeClosed.classList.remove('hidden');
+                    } else {
+                        passwordInput.type = 'password';
+                        eyeOpen.classList.remove('hidden');
+                        eyeClosed.classList.add('hidden');
+                    }
+                });
+            }
+
+            const emailInput = document.getElementById('email');
+            if (emailInput) {
+                emailInput.addEventListener('blur', function() {
+                    const email = this.value.trim();
+
+                    if (email === '') {
+                        clearFieldError('email');
+                        return;
+                    }
+
+                    if (email.length > 255) {
+                        showFieldError('email', 'Email terlalu panjang (maksimal 255 karakter)');
+                        return;
+                    }
+
+                    if (!isValidEmail(email)) {
+                        showFieldError('email', 'Format email tidak valid');
+                        return;
+                    }
+
+                    clearFieldError('email');
+                    showFieldSuccess('email');
+                });
+
+                emailInput.addEventListener('input', function() {
+                    if (this.classList.contains('error') || this.classList.contains('success')) {
+                        const email = this.value.trim();
+                        if (email !== '' && email.length <= 255 && isValidEmail(email)) {
+                            clearFieldError('email');
+                            showFieldSuccess('email');
+                        }
+                    }
+                });
+            }
+
+            const passwordInput = document.getElementById('password');
+            if (passwordInput) {
+                passwordInput.addEventListener('blur', function() {
+                    const password = this.value;
+
+                    if (password === '') {
+                        clearFieldError('password');
+                        return;
+                    }
+
+                    if (password.length > 255) {
+                        showFieldError('password', 'Password terlalu panjang (maksimal 255 karakter)');
+                        return;
+                    }
+
+                    if (!isValidPassword(password)) {
+                        showFieldError('password', 'Password harus minimal 8 karakter dengan huruf besar, huruf kecil, angka, dan simbol');
+                        return;
+                    }
+
+                    clearFieldError('password');
+                    showFieldSuccess('password');
+                });
+
+                passwordInput.addEventListener('input', function() {
+                    if (this.classList.contains('error') || this.classList.contains('success')) {
+                        const password = this.value;
+                        if (password !== '' && password.length <= 255 && isValidPassword(password)) {
+                            clearFieldError('password');
+                            showFieldSuccess('password');
+                        }
+                    }
+                });
+            }
+
+            if (loginForm) {
+                loginForm.addEventListener('submit', function(e) {
+                    let hasError = false;
+
+                    const email = emailInput.value.trim();
+                    if (email === '') {
+                        showFieldError('email', 'Email wajib diisi');
+                        hasError = true;
+                    } else if (email.length > 255) {
+                        showFieldError('email', 'Email terlalu panjang (maksimal 255 karakter)');
+                        hasError = true;
+                    } else if (!isValidEmail(email)) {
+                        showFieldError('email', 'Format email tidak valid');
+                        hasError = true;
+                    } else {
+                        clearFieldError('email');
+                        showFieldSuccess('email');
+                    }
+
+                    const password = passwordInput.value;
+                    if (password === '') {
+                        showFieldError('password', 'Password wajib diisi');
+                        hasError = true;
+                    } else if (password.length > 255) {
+                        showFieldError('password', 'Password terlalu panjang (maksimal 255 karakter)');
+                        hasError = true;
+                    } else if (!isValidPassword(password)) {
+                        showFieldError('password', 'Password harus minimal 8 karakter dengan huruf besar, huruf kecil, angka, dan simbol');
+                        hasError = true;
+                    } else {
+                        clearFieldError('password');
+                        showFieldSuccess('password');
+                    }
+
+                    if (hasError) {
+                        e.preventDefault();
+                        showToast('Periksa kembali data yang Anda masukkan', 'error');
+                        return false;
+                    }
+
+                    const submitBtn = document.getElementById('submitBtn');
+                    submitBtn.disabled = true;
+                    submitBtn.classList.add('loading');
+                    submitBtn.querySelector('span').textContent = 'Memproses...';
+
+                    return true;
+                });
+            }
+        })();
+    </script>
+</body>
+</html>

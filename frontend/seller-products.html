@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kelola Produk - Nimonspedia</title>
+    <link rel="icon" type="image/x-icon" href="/public/favicon.ico">
+    <link rel="stylesheet" href="/css/base.css">
+    <link rel="stylesheet" href="/css/navbar.css">
+    <link rel="stylesheet" href="/css/seller-products.css">
+</head>
+<body>
+    <div id="navbarContainer"></div>
+    <main class="seller-container">
+        <div id="productLoading" class="seller-loading">
+            <div class="seller-loading-spinner"></div>
+            <span>Memuat produk...</span>
+        </div>
+        <div id="productContent" class="seller-hidden">
+            <section class="seller-card products-header">
+                <div id="productAlert" class="seller-alert seller-hidden"></div>
+                <!-- Product Tabs -->
+                <div class="product-tabs">
+                    <button type="button" class="product-tab active" data-tab="all" id="tabAll">
+                        Semua Produk
+                    </button>
+                    <button type="button" class="product-tab" data-tab="auctioned" id="tabAuctioned">
+                        Sedang Dilelang
+                    </button>
+                    <button type="button" class="product-tab" data-tab="history" id="tabHistory">
+                        Riwayat Lelang
+                    </button>
+                </div>
+                <div class="product-toolbar">
+                    <div class="product-search">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                            <path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 5 1.5-1.5-5-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" fill="#03ac0e"/>
+                        </svg>
+                        <input type="text" id="searchInput" placeholder="Cari produk...">
+                    </div>
+                    <button type="button" class="seller-primary-btn" id="addProductButton">Tambah Produk Baru</button>
+                </div>
+                <div class="product-filters">
+                    <select id="categoryFilter" class="seller-select">
+                        <option value="">Semua Kategori</option>
+                    </select>
+                    <select id="sortFilter" class="seller-select">
+                        <option value="product_name|ASC">Nama A-Z</option>
+                        <option value="product_name|DESC">Nama Z-A</option>
+                        <option value="price|ASC">Harga Terendah</option>
+                        <option value="price|DESC">Harga Tertinggi</option>
+                        <option value="stock|ASC">Stok Terendah</option>
+                        <option value="stock|DESC">Stok Tertinggi</option>
+                    </select>
+                </div>
+            </section>
+            <section class="seller-card product-table-container">
+                <table class="product-table">
+                    <thead>
+                        <tr>
+                            <th>Produk</th>
+                            <th>Kategori</th>
+                            <th>Harga</th>
+                            <th>Stok</th>
+                            <th>Status</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="productTableBody"></tbody>
+                </table>
+                <div id="productTableMobile" class="product-table-mobile"></div>
+                <div id="productEmptyState" class="product-empty-state seller-hidden">
+                    <span>Belum ada produk untuk ditampilkan</span>
+                    <button type="button" class="seller-primary-btn" id="emptyAddButton">Tambah Produk Pertama</button>
+                </div>
+                <div id="productErrorState" class="product-empty-state seller-hidden">
+                    <span>Terjadi kesalahan saat memuat produk</span>
+                    <button type="button" class="seller-outline-btn" id="retryButton">Coba Lagi</button>
+                </div>
+            </section>
+            <div class="product-pagination" id="productPagination">
+                <div class="pagination-left">
+                    <div id="paginationInfo"></div>
+                    <div class="pagination-per-page">
+                        <label for="perPageSelect" class="pagination-per-page-label">Items per halaman:</label>
+                        <select id="perPageSelect" class="seller-select">
+                            <option value="4">4</option>
+                            <option value="8" selected>8</option>
+                            <option value="12">12</option>
+                            <option value="20">20</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="pagination-buttons">
+                    <button type="button" id="prevPageButton">Sebelumnya</button>
+                    <button type="button" id="nextPageButton">Berikutnya</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="mobileFilterBackdrop" class="seller-mobile-filter-backdrop"></div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="seller-mobile-bottom-nav">
+        <div class="seller-mobile-nav-items">
+            <a href="/seller-dashboard" class="seller-mobile-nav-item">
+                <svg class="seller-mobile-nav-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M9 22V12h6v10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span class="seller-mobile-nav-label">Dashboard</span>
+            </a>
+            <a href="/seller-products" class="seller-mobile-nav-item active">
+                <svg class="seller-mobile-nav-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span class="seller-mobile-nav-label">Produk</span>
+            </a>
+            <a href="/seller-orders" class="seller-mobile-nav-item">
+                <svg class="seller-mobile-nav-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M9 11l3 3L22 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span class="seller-mobile-nav-label">Orders</span>
+            </a>
+            <button type="button" class="seller-mobile-nav-item" id="mobileLogoutButton">
+                <svg class="seller-mobile-nav-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span class="seller-mobile-nav-label">Logout</span>
+            </button>
+        </div>
+    </nav>
+
+    <div id="deleteModal" class="product-modal-backdrop seller-hidden">
+        <div class="product-modal">
+            <h3 class="product-modal-title">Hapus Produk</h3>
+            <p class="product-modal-text" id="deleteModalText"></p>
+            <div class="product-modal-actions">
+                <button type="button" class="seller-outline-btn" id="cancelDeleteButton">Batal</button>
+                <button type="button" class="seller-primary-btn" id="confirmDeleteButton">Hapus</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Auction Modal -->
+    <div id="auctionModal" class="product-modal-backdrop seller-hidden">
+        <div class="product-modal auction-modal">
+            <h3 class="product-modal-title">Mulai Lelang Produk</h3>
+            <form id="auctionForm" class="auction-form">
+                <div class="form-group">
+                    <label for="auctionStartTime">Jam Mulai Lelang *</label>
+                    <input type="datetime-local" id="auctionStartTime" name="startTime" class="seller-input" required>
+                    <span class="form-hint">Pilih tanggal dan jam mulai lelang</span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="auctionQuantity">Kuantitas Barang *</label>
+                    <input type="number" id="auctionQuantity" name="quantity" class="seller-input" min="1" required>
+                    <span class="form-hint">Jumlah barang yang akan dilelang</span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="auctionMinIncrement">Minimum Increment (Rp) *</label>
+                    <input type="number" id="auctionMinIncrement" name="minIncrement" class="seller-input" min="1000" step="1000" required>
+                    <span class="form-hint">Kenaikan minimal dari bid terakhir</span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="auctionStartPrice">Starting Price (Rp) *</label>
+                    <input type="number" id="auctionStartPrice" name="startPrice" class="seller-input" min="1000" step="1000" required>
+                    <span class="form-hint">Harga awal lelang</span>
+                </div>
+                
+                <div class="product-modal-actions">
+                    <button type="button" class="seller-outline-btn" id="cancelAuctionButton">Batal</button>
+                    <button type="submit" class="seller-primary-btn" id="confirmAuctionButton">Mulai Lelang</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="app-toast" class="app-toast" role="alert" aria-live="assertive" aria-atomic="true">
+        <span class="app-toast__message"></span>
+    </div>
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/js/config.js"></script>
+    <script src="/js/ajax-utils.js"></script>
+    <script src="/js/template-loader.js"></script>
+    <script src="/js/navbar.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/seller-products.js"></script>
+</body>
+</html>

@@ -1,0 +1,176 @@
+services:
+  # ============================================
+  # NGINX - Main Reverse Proxy
+  # ============================================
+  nginx:
+    build:
+      context: ./nginx
+      dockerfile: Dockerfile
+    ports:
+      - "${NGINX_PORT:-80}:80"
+    depends_on:
+      backend-php:
+        condition: service_healthy
+      backend-node:
+        condition: service_healthy
+      react-app:
+        condition: service_started
+    volumes:
+      - uploads:/var/www/uploads
+      - ./frontend:/var/www/frontend:ro
+    networks:
+      - app-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  # ============================================
+  # PHP Backend (Milestone 1 + API)
+  # ============================================
+  backend-php-app:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+      target: php
+    volumes:
+      - uploads:/var/www/html/uploads
+      - ./.env:/var/www/html/.env:ro
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+    networks:
+      - app-network
+    healthcheck:
+      test: ["CMD-SHELL", "pidof php-fpm || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  backend-php:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+      target: nginx
+    depends_on:
+      backend-php-app:
+        condition: service_healthy
+    volumes:
+      - uploads:/var/www/html/uploads
+      - ./frontend:/var/www/html/frontend:ro
+    networks:
+      - app-network
+    healthcheck:
+      test: ["CMD-SHELL", "pidof nginx || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  # ============================================
+  # Node.js Backend (WebSocket + Admin API)
+  # ============================================
+  backend-node:
+    build:
+      context: ./node-backend
+      dockerfile: Dockerfile
+    ports:
+      - "3111:3111"
+    environment:
+      - NODE_ENV=${APP_ENV:-production}
+      - DB_HOST=${DB_HOST}
+      - DB_PORT=${DB_PORT}
+      - DB_NAME=${DB_NAME}
+      - DB_USER=${DB_USER}
+      - DB_PASSWORD=${DB_PASSWORD}
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - JWT_SECRET=${JWT_SECRET}
+      - JWT_EXPIRES_IN=${JWT_EXPIRES_IN:-1h}
+      - VAPID_PUBLIC_KEY=${VAPID_PUBLIC_KEY}
+      - VAPID_PRIVATE_KEY=${VAPID_PRIVATE_KEY}
+      - VAPID_SUBJECT=${VAPID_SUBJECT}
+      - PORT=3111
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - app-network
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:3111/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  # ============================================
+  # React SPA (Vite Dev Server)
+  # ============================================
+  react-app:
+    build:
+      context: ./react-app
+      dockerfile: Dockerfile
+    volumes:
+      - ./react-app:/app
+      - /app/node_modules
+    environment:
+      - VITE_API_PHP_URL=/api
+      - VITE_API_NODE_URL=/api/node
+      - VITE_WS_URL=/ws
+    networks:
+      - app-network
+
+  # ============================================
+  # PostgreSQL Database
+  # ============================================
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${DB_NAME}
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./backend/seed.sql:/docker-entrypoint-initdb.d/seed.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - app-network
+
+  # ============================================
+  # Redis (Session & Cache)
+  # ============================================
+  redis:
+    image: redis:7-alpine
+    command: redis-server --appendonly yes
+    volumes:
+      - redis_data:/data
+    networks:
+      - app-network
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:
+  redis_data:
+  uploads:
+
+networks:
+  app-network:
+    driver: bridge

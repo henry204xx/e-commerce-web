@@ -1,0 +1,392 @@
+@import url('base.css');
+
+body {
+    font-family: 'Satoshi', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    background-color: #f6f7fb;
+    color: #1c1c1c;
+    margin: 0;
+}
+
+.seller-navbar {
+    background-color: #ffffff;
+    border-bottom: 1px solid #e5e5e5;
+    padding: 1rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.seller-nav-left {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.seller-brand {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #03ac0e;
+    text-decoration: none;
+}
+
+.seller-nav-links {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.seller-nav-links a {
+    text-decoration: none;
+    color: #4a4a4a;
+    font-weight: 500;
+    padding: 0.5rem 0.75rem;
+    border-radius: 8px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.seller-nav-links a:hover,
+.seller-nav-links a.active {
+    background-color: rgba(3, 172, 14, 0.1);
+    color: #03ac0e;
+}
+
+.seller-nav-right {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.store-balance-display {
+    padding: 0.5rem 1rem;
+    background-color: rgba(3, 172, 14, 0.1);
+    color: #03870b;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    white-space: nowrap;
+}
+
+.seller-logout-btn {
+    background-color: #f94144;
+    color: #ffffff;
+    border: none;
+    padding: 0.6rem 1rem;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.seller-logout-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(249, 65, 68, 0.25);
+}
+
+.seller-container {
+    max-width: 1100px;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+}
+
+.seller-section-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #1c1c1c;
+    margin-bottom: 1rem;
+}
+
+.seller-card {
+    background-color: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(3, 172, 14, 0.08);
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.seller-primary-btn {
+    background-color: #03ac0e;
+    color: #ffffff;
+    border: none;
+    border-radius: 12px;
+    padding: 0.75rem 1.5rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.2s ease;
+}
+
+.seller-primary-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 20px rgba(3, 172, 14, 0.2);
+}
+
+.seller-outline-btn {
+    background-color: transparent;
+    color: #03ac0e;
+    border: 1px solid #03ac0e;
+    border-radius: 12px;
+    padding: 0.65rem 1.25rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.seller-outline-btn:hover {
+    background-color: rgba(3, 172, 14, 0.08);
+    color: #02a00d;
+}
+
+.seller-input {
+    width: 100%;
+    padding: 0.65rem 0.85rem;
+    border: 1px solid #d9d9d9;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.seller-input:focus {
+    outline: none;
+    border-color: #03ac0e;
+    box-shadow: 0 0 0 3px rgba(3, 172, 14, 0.15);
+}
+
+.seller-select {
+    width: 100%;
+    padding: 0.65rem 0.85rem;
+    border: 1px solid #d9d9d9;
+    border-radius: 10px;
+    background-color: #ffffff;
+    font-size: 0.95rem;
+}
+
+.seller-textarea {
+    width: 100%;
+    min-height: 140px;
+    padding: 0.75rem;
+    border: 1px solid #d9d9d9;
+    border-radius: 12px;
+    resize: vertical;
+    font-size: 0.95rem;
+}
+
+.seller-input.input-error,
+.seller-select.input-error,
+.seller-textarea.input-error,
+.input-error {
+    border-color: #f94144 !important;
+    box-shadow: 0 0 0 3px rgba(249, 65, 68, 0.12);
+}
+
+.quill-editor.input-error {
+    border-color: #f94144 !important;
+    box-shadow: 0 0 0 3px rgba(249, 65, 68, 0.12);
+}
+
+.image-upload-box.input-error {
+    border-color: #f94144;
+    background-color: #fff5f5;
+}
+
+.seller-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.seller-badge-success {
+    background-color: rgba(3, 172, 14, 0.12);
+    color: #03870b;
+}
+
+.seller-badge-warning {
+    background-color: rgba(255, 166, 0, 0.18);
+    color: #d48a00;
+}
+
+.seller-badge-danger {
+    background-color: rgba(249, 65, 68, 0.12);
+    color: #f94144;
+}
+
+.seller-alert {
+    padding: 0.85rem 1rem;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-bottom: 1rem;
+}
+
+.seller-alert-success {
+    background-color: rgba(3, 172, 14, 0.12);
+    color: #03870b;
+}
+
+.seller-alert-error {
+    background-color: rgba(249, 65, 68, 0.12);
+    color: #c92a2a;
+}
+
+.seller-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    color: #03ac0e;
+    font-weight: 600;
+    padding: 2rem 0;
+}
+
+.seller-loading-spinner {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 3px solid rgba(3, 172, 14, 0.25);
+    border-left-color: #03ac0e;
+    animation: sellerSpin 0.9s linear infinite;
+}
+
+@keyframes sellerSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.seller-hidden {
+    display: none !important;
+}
+
+/* Mobile Bottom Navigation */
+.seller-mobile-bottom-nav {
+    display: none;
+}
+
+@media (max-width: 640px) {
+    .seller-mobile-bottom-nav {
+        display: flex;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: rgba(255, 255, 255, 0.98);
+        backdrop-filter: blur(12px);
+        border-top: 1px solid rgba(15, 23, 42, 0.08);
+        padding: 0.5rem 0.5rem calc(env(safe-area-inset-bottom, 0) + 0.5rem);
+        z-index: 1000;
+        box-shadow: 0 -4px 24px rgba(15, 23, 42, 0.12);
+    }
+
+    .seller-mobile-nav-items {
+        display: flex;
+        width: 100%;
+        justify-content: space-around;
+        align-items: center;
+        gap: 0.25rem;
+    }
+
+    .seller-mobile-nav-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.25rem;
+        padding: 0.5rem 0.75rem;
+        border-radius: 10px;
+        text-decoration: none;
+        color: #6b7280;
+        font-size: 0.7rem;
+        font-weight: 600;
+        transition: all 0.2s ease;
+        flex: 1;
+        max-width: 80px;
+    }
+
+    .seller-mobile-nav-item:active {
+        transform: scale(0.95);
+    }
+
+    .seller-mobile-nav-item.active {
+        color: #03ac0e;
+        background-color: rgba(3, 172, 14, 0.08);
+    }
+
+    .seller-mobile-nav-icon {
+        width: 24px;
+        height: 24px;
+        flex-shrink: 0;
+    }
+
+    .seller-mobile-nav-item.active .seller-mobile-nav-icon {
+        stroke-width: 2.5;
+    }
+
+    .seller-mobile-nav-label {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 100%;
+        font-size: 0.7rem;
+    }
+
+    .seller-navbar {
+        padding: 0.75rem 1rem;
+    }
+
+    .seller-nav-links {
+        display: none;
+    }
+
+    .seller-nav-left {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+    }
+
+    .seller-nav-right {
+        display: none;
+    }
+
+    .seller-container {
+        margin: 1rem auto;
+        padding: 0 1rem 90px 1rem;
+    }
+}
+
+@media (min-width: 641px) and (max-width: 768px) {
+    .seller-navbar {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 1rem;
+    }
+
+    .seller-nav-left {
+        flex-direction: column;
+        align-items: flex-start;
+        width: 100%;
+    }
+
+    .seller-nav-links {
+        flex-wrap: wrap;
+        display: flex;
+    }
+
+    .seller-nav-right {
+        width: 100%;
+        justify-content: space-between;
+        display: flex;
+    }
+
+    .seller-container {
+        margin: 1.5rem auto;
+        padding: 0 1rem;
+    }
+}

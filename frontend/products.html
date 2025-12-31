@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Discovery - Nimonspedia</title>
+    <link rel="icon" type="image/x-icon" href="/public/favicon.ico">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/product.css">
+</head>
+<body>
+    <div id="navbarContainer"></div>
+
+    <main class="product-discovery">
+        <div class="container">
+            <!-- Search & Filter Controls -->
+            <section class="pd-controls">
+                <div class="pd-search">
+                    <input type="text" id="searchInput" placeholder="Cari produk, toko, atau kategori..." aria-label="Cari produk">
+                </div>
+                
+                <div class="pd-filters">
+                    <select id="categoryFilter" aria-label="Filter berdasarkan kategori">
+                        <option value="">Semua Kategori</option>
+                        <!-- Categories will be populated dynamically -->
+                    </select>
+                    
+                    <div class="price-range">
+                        <input type="number" id="priceMin" placeholder="Min" aria-label="Harga minimum">
+                        <span class="dash">-</span>
+                        <input type="number" id="priceMax" placeholder="Max" aria-label="Harga maksimum">
+                    </div>
+                    
+                    <button id="applyFilters" class="btn-primary small">Terapkan Filter</button>
+                </div>
+            </section>
+
+            <!-- Products Grid -->
+            <section class="products-section">
+                <div class="section-header">
+                    <div class="section-title-group">
+                        <h2>Semua Produk</h2>
+                        <span id="productsCount" class="count-badge">0 produk</span>
+                    </div>
+                    <div class="items-per-page">
+                        <label for="itemsPerPage">Tampilkan:</label>
+                        <select id="itemsPerPage" aria-label="Jumlah item per halaman">
+                            <option value="4">4</option>
+                            <option value="8">8</option>
+                            <option value="12" selected>12</option>
+                            <option value="20">20</option>
+                        </select>
+                        <span>per halaman</span>
+                    </div>
+                </div>
+
+                <div id="productsContainer" class="products-grid">
+                    <!-- Products will be rendered here -->
+                </div>
+                
+                <!-- Pagination -->
+                <div id="pagination" class="pagination">
+                    <!-- Pagination buttons will be rendered here -->
+                </div>
+                
+                <!-- Empty State -->
+                <div id="emptyState" class="empty-state hidden">
+                    <div class="empty-icon">
+                        <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+                            <path d="M22 22L42 42M42 22L22 42" stroke="#6d7588" stroke-width="3" stroke-linecap="round"/>
+                            <circle cx="32" cy="32" r="28" stroke="#6d7588" stroke-width="3"/>
+                        </svg>
+                    </div>
+                    <h3>Produk tidak ditemukan</h3>
+                    <p>Coba ubah kata kunci pencarian atau filter yang Anda gunakan</p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>© 2025, Nimonspedia LLC</p>
+        </div>
+    </footer>
+
+    <template id="productCardTemplate">
+        <div class="product-card">
+            <a href="" class="product-link" data-product-field="link">
+                <img data-src="" alt="" loading="lazy" data-product-field="image">
+            </a>
+            <div class="meta">
+                <div class="title" data-product-field="name"></div>
+                <div class="price" data-product-field="price"></div>
+                <a href="" class="store" data-product-field="storeLink"></a>
+            </div>
+            <div class="actions">
+                <button class="btn-primary btn-add" data-product-field="addBtn">Tambah ke Keranjang</button>
+            </div>
+        </div>
+    </template>
+
+    <template id="skeletonCardTemplate">
+        <div class="product-card">
+            <div class="skeleton img"></div>
+            <div class="meta">
+                <div class="skeleton text"></div>
+                <div class="skeleton small"></div>
+            </div>
+            <div class="actions">
+                <div class="skeleton small skeleton-full-width"></div>
+            </div>
+        </div>
+    </template>
+    <div id="app-toast" class="app-toast" role="alert" aria-live="assertive" aria-atomic="true">
+        <span class="app-toast__message"></span>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/ajax-utils.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/template-loader.js"></script>
+    <script src="js/navbar.js"></script>
+    <script src="js/products.js"></script>
+</body>
+</html>

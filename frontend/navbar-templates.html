@@ -1,0 +1,279 @@
+<!-- Guest Navbar Template -->
+<template id="guestNavbarTemplate">
+    <header class="site-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="brand-logo">
+                    <a href="/products" aria-label="Nimonspedia Home">
+                        <h1>Nimonspedia</h1>
+                    </a>
+                </div>
+                
+                <div class="header-actions">
+                    <a href="/login" class="btn-secondary">Login</a>
+                    <a href="/register" class="btn-primary">Daftar</a>
+                </div>
+            </div>
+        </div>
+    </header>
+</template>
+
+<!-- Buyer Navbar Template -->
+<template id="buyerNavbarTemplate">
+    <header class="site-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="brand-logo">
+                    <a href="/products" aria-label="Nimonspedia Home">
+                        <h1>Nimonspedia</h1>
+                    </a>
+                </div>
+                
+                <div class="header-actions">
+                    <a href="/auctions" class="nav-link" style="margin-right: 1rem; color: var(--text-primary); text-decoration: none; font-weight: 500;">Lelang</a>
+                    <a href="/chat" class="nav-link" style="margin-right: 1rem; color: var(--text-primary); text-decoration: none; font-weight: 500;">Chat</a>
+                    <a href="/cart" class="cart-link" aria-label="Keranjang Belanja">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path d="M3 3H5L5.4 5M7 13H17L21 5H5.4M7 13L5.4 5M7 13L4.7 15.3C4.3 15.7 4.6 16.4 5.2 16.4H17M17 13V16.4M9 19C9 19.6 8.6 20 8 20C7.4 20 7 19.6 7 19C7 18.4 7.4 18 8 18C8.6 18 9 18.4 9 19ZM17 19C17 19.6 16.6 20 16 20C15.4 20 15 19.6 15 19C15 18.4 15.4 18 16 18C16.6 18 17 18.4 17 19Z" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                        <span id="cartBadge" class="cart-badge"></span>
+                    </a>
+                    
+                    <div class="balance-display" data-action="topup">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm.31-8.86c-1.77-.45-2.34-.94-2.34-1.67 0-.84.79-1.43 2.1-1.43 1.38 0 1.9.66 1.94 1.64h1.71c-.05-1.34-.87-2.57-2.49-2.97V5H10.9v1.69c-1.51.32-2.72 1.3-2.72 2.81 0 1.79 1.49 2.69 3.66 3.21 1.95.46 2.34 1.15 2.34 1.87 0 .53-.39 1.39-2.1 1.39-1.6 0-2.23-.72-2.32-1.64H8.04c.1 1.7 1.36 2.66 2.86 2.97V19h2.34v-1.67c1.52-.29 2.72-1.16 2.73-2.77-.01-2.2-1.9-2.96-3.66-3.42z" fill="currentColor"/>
+                        </svg>
+                        <span id="userBalance" data-balance></span>
+                    </div>
+                    
+                    <div class="user-menu">
+                        <button class="user-menu-btn" data-action="toggle-menu" aria-label="Menu pengguna">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" fill="currentColor"/>
+                            </svg>
+                            <span data-user-name></span>
+                            <svg class="dropdown-icon" width="16" height="16" viewBox="0 0 24 24" fill="none">
+                                <path d="M7 10l5 5 5-5z" fill="currentColor"/>
+                            </svg>
+                        </button>
+                        <div class="user-menu-dropdown" id="userMenuDropdown">
+                            <a href="/profile">Profil Saya</a>
+                            <a href="/order-history">Riwayat Pesanan</a>
+                            <button data-action="logout">Logout</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="buyer-mobile-bottom-nav" aria-label="Navigasi bawah pembeli">
+        <div class="buyer-mobile-nav-items">
+            <a href="/products" class="buyer-mobile-nav-item" data-nav-target="products" aria-label="Beranda">
+                <svg class="buyer-mobile-nav-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M3 10.5L12 4l9 6.5V20a1.5 1.5 0 01-1.5 1.5h-15A1.5 1.5 0 013 20v-9.5z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M9 21V13h6v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span class="buyer-mobile-nav-label">Beranda</span>
+            </a>
+            <a href="/order-history" class="buyer-mobile-nav-item" data-nav-target="order-history" aria-label="Riwayat pesanan">
+                <svg class="buyer-mobile-nav-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M8 6h13M8 12h13M8 18h13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M3 6h.01M3 12h.01M3 18h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span class="buyer-mobile-nav-label">Pesanan</span>
+            </a>
+            <button type="button" class="buyer-mobile-fab" data-action="open-cart" data-nav-target="cart" aria-label="Buka keranjang">
+                <div class="buyer-mobile-icon-wrapper">
+                    <svg class="buyer-mobile-nav-icon" width="26" height="26" viewBox="0 0 24 24" fill="none">
+                        <path d="M3 4h2l1 10a2 2 0 002 2h7a2 2 0 001.98-1.75L18 8H6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="9" cy="19" r="1.5" fill="currentColor"/>
+                        <circle cx="17" cy="19" r="1.5" fill="currentColor"/>
+                    </svg>
+                    <span id="cartBadgeMobile" class="buyer-mobile-badge" aria-live="polite"></span>
+                </div>
+            </button>
+            <a href="/checkout" class="buyer-mobile-nav-item" data-nav-target="checkout" aria-label="Halaman checkout">
+                <svg class="buyer-mobile-nav-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M3 8.5h18M6 5h12a3 3 0 013 3v8a3 3 0 01-3 3H6a3 3 0 01-3-3V8a3 3 0 013-3z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M7 13h4a2 2 0 002-2v0a2 2 0 00-2-2H7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span class="buyer-mobile-nav-label">Checkout</span>
+            </a>
+            <a href="/profile" class="buyer-mobile-nav-item" data-nav-target="profile" aria-label="Profil pengguna">
+                <svg class="buyer-mobile-nav-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M12 12a5 5 0 100-10 5 5 0 000 10z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M4 20.5a8 8 0 0116 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span class="buyer-mobile-nav-label">Profil</span>
+            </a>
+        </div>
+    </nav>
+    
+    <!-- Top-up Modal -->
+    <div id="topupModal" class="modal hidden">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Top-up Saldo</h2>
+                <button class="modal-close" data-action="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="topupAmount">Jumlah Top-up</label>
+                    <input type="number" id="topupAmount" class="form-input" placeholder="Minimal Rp 10.000" min="10000" max="10000000" step="10000">
+                </div>
+                <div class="quick-amounts">
+                    <button class="quick-amount-btn" data-amount="50000">Rp 50.000</button>
+                    <button class="quick-amount-btn" data-amount="100000">Rp 100.000</button>
+                    <button class="quick-amount-btn" data-amount="200000">Rp 200.000</button>
+                    <button class="quick-amount-btn" data-amount="500000">Rp 500.000</button>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" data-action="close-modal">Batal</button>
+                <button id="topupSubmitBtn" class="btn-primary" data-action="submit-topup">
+                    <span class="btn-text">Top-up</span>
+                    <span class="btn-loading hidden">
+                        <div class="loading-spinner"></div>
+                    </span>
+                </button>
+            </div>
+        </div>
+    </div>
+</template>
+
+<!-- Seller Navbar Template -->
+<template id="sellerNavbarTemplate">
+    <header class="site-header seller-nav">
+        <div class="container">
+            <div class="header-content">
+                <div class="brand-logo">
+                    <a href="/seller-dashboard" aria-label="Nimonspedia Dashboard">
+                        <h1>Nimonspedia</h1>
+                    </a>
+                </div>
+
+                <nav class="nav-menu">
+                    <a href="/seller-dashboard" class="nav-link">Dashboard</a>
+                    <a href="/seller-products" class="nav-link">Produk</a>
+                    <a href="/seller-orders" class="nav-link">Orders</a>
+                    <a href="auctions" class="nav-link">Lelang</a>
+                    <a href="/chat" class="nav-link">Chat</a>
+                </nav>
+
+                <div class="header-actions">
+                    <div class="balance-display readonly">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm.31-8.86c-1.77-.45-2.34-.94-2.34-1.67 0-.84.79-1.43 2.1-1.43 1.38 0 1.9.66 1.94 1.64h1.71c-.05-1.34-.87-2.57-2.49-2.97V5H10.9v1.69c-1.51.32-2.72 1.3-2.72 2.81 0 1.79 1.49 2.69 3.66 3.21 1.95.46 2.34 1.15 2.34 1.87 0 .53-.39 1.39-2.1 1.39-1.6 0-2.23-.72-2.32-1.64H8.04c.1 1.7 1.36 2.66 2.86 2.97V19h2.34v-1.67c1.52-.29 2.72-1.16 2.73-2.77-.01-2.2-1.9-2.96-3.66-3.42z" fill="currentColor"/>
+                        </svg>
+                        <span data-balance></span>
+                    </div>
+                    
+                    <div class="user-menu">
+                        <button class="user-menu-btn" data-action="toggle-menu" aria-label="Menu pengguna">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" fill="currentColor"/>
+                            </svg>
+                            <span data-user-name></span>
+                            <svg class="dropdown-icon" width="16" height="16" viewBox="0 0 24 24" fill="none">
+                                <path d="M7 10l5 5 5-5z" fill="currentColor"/>
+                            </svg>
+                        </button>
+                        <div class="user-menu-dropdown" id="sellerMenuDropdown">
+                            <button data-action="open-notification-settings">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="margin-right: 8px;">
+                                    <path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                                Pengaturan Notifikasi
+                            </button>
+                            <button data-action="logout">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="margin-right: 8px;">
+                                    <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                                Logout
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+</template>
+
+<!-- Notification Settings Modal (for Sellers) -->
+<template id="notificationSettingsModalTemplate">
+    <div id="notificationModal" class="modal">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Pengaturan Notifikasi</h2>
+                <button class="modal-close" data-action="close-notification-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="sellerNotificationForm">
+                    <div class="notification-settings">
+                        <div class="notification-item">
+                            <div class="notification-info">
+                                <label class="notification-label" for="sellerNotifChat">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" style="margin-right: 8px;">
+                                        <path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                    Notifikasi Chat
+                                </label>
+                                <p class="notification-description">Dapatkan notifikasi saat ada pesan baru dari pembeli</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="sellerNotifChat" name="notif_chat" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="notification-item">
+                            <div class="notification-info">
+                                <label class="notification-label" for="sellerNotifAuction">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" style="margin-right: 8px;">
+                                        <path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                    Notifikasi Lelang
+                                </label>
+                                <p class="notification-description">Dapatkan notifikasi tentang lelang produk Anda</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="sellerNotifAuction" name="notif_auction" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="notification-item">
+                            <div class="notification-info">
+                                <label class="notification-label" for="sellerNotifOrder">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" style="margin-right: 8px;">
+                                        <path d="M9 11l3 3L22 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                    Notifikasi Pesanan
+                                </label>
+                                <p class="notification-description">Dapatkan notifikasi tentang pesanan masuk</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="sellerNotifOrder" name="notif_order" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" data-action="close-notification-modal">Batal</button>
+                <button id="saveSellerNotificationBtn" class="btn-primary" data-action="save-seller-notifications">
+                    <span class="btn-text">Simpan</span>
+                    <span class="btn-loading hidden">
+                        <div class="loading-spinner"></div>
+                    </span>
+                </button>
+            </div>
+        </div>
+    </div>
+</template>

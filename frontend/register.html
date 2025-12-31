@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Nimonspedia</title>
+    <link rel="icon" type="image/x-icon" href="/public/favicon.ico">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/register.css">
+
+    <link href="https://cdn.quilljs.com/1.3.6/quill.snow.css" rel="stylesheet">
+</head>
+<body>
+    <main class="register-page">
+        <div class="container">
+            <div class="page-brand">
+                <div class="brand-logo">
+                    <h1>Nimonspedia</h1>
+                </div>
+            </div>
+            <div class="register-container">
+                <aside class="register-illustration">
+                    <div class="illustration-content">
+                        <img src="public/images/ado.jpeg" alt="Register Illustration">
+                        <h2>Mulai Berjualan atau Belanja di Nimonspedia</h2>
+                        <p>Bergabung dengan ribuan penjual dan pembeli di platform kami</p>
+                    </div>
+                </aside>
+
+                <section class="register-form-container">
+                    <div class="progress-bar-mobile">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+
+                    <div class="register-box">
+                        <button type="button" class="back-btn hidden" id="backBtn" aria-label="Back to previous step">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                <path d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z"/>
+                            </svg>
+                        </button>
+
+                        <header class="form-header">
+                            <h1 id="formTitle">Daftar Sekarang</h1>
+                            <p class="subtitle" id="formSubtitle">Masukkan email untuk memulai</p>
+                            <div class="step-indicator">
+                                <span class="current-step" id="stepIndicator">Langkah 1 dari 3</span>
+                            </div>
+                        </header>
+
+                        <form id="registerForm" enctype="multipart/form-data">
+                            <!-- Step 1: Email Only -->
+                            <div class="form-step active" id="step-1">
+                                <div class="form-group">
+                                    <label for="email">Email</label>
+                                    <input type="email" id="email" name="email" placeholder="Contoh: nama@email.com" autocomplete="email" maxlength="255">
+                                    <div class="field-error" id="email-error"></div>
+                                    <div class="field-success" id="email-success"></div>
+                                </div>
+                            </div>
+
+                            <!-- Step 2: Personal Info + Role -->
+                            <div class="form-step" id="step-2">
+                                <div class="form-group">
+                                    <label for="name">Nama Lengkap</label>
+                                    <input type="text" id="name" name="name" placeholder="Masukkan nama lengkap Anda" autocomplete="name" maxlength="255">
+                                    <div class="field-error" id="name-error"></div>
+                                    <div class="field-success" id="name-success"></div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="address">Alamat Lengkap</label>
+                                    <textarea id="address" name="address" placeholder="Masukkan alamat lengkap Anda" rows="3" autocomplete="street-address"></textarea>
+                                    <div class="field-error" id="address-error"></div>
+                                    <div class="field-success" id="address-success"></div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Saya ingin</label>
+                                    <div class="role-selection-compact">
+                                        <label class="role-option" data-role="BUYER">
+                                            <input type="radio" name="role" value="BUYER" id="roleBuyer" checked>
+                                            <span class="role-content">
+                                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                                    <path d="M9 2C7.89543 2 7 2.89543 7 4V5H5C3.89543 5 3 5.89543 3 7V19C3 20.1046 3.89543 21 5 21H19C20.1046 21 21 20.1046 21 19V7C21 5.89543 20.1046 5 19 5H17V4C17 2.89543 16.1046 2 15 2H9Z" stroke="currentColor" stroke-width="2"/>
+                                                </svg>
+                                                <span class="role-text">
+                                                    <strong>Berbelanja</strong>
+                                                    <small>Saya ingin membeli produk</small>
+                                                </span>
+                                            </span>
+                                        </label>
+                                        <label class="role-option" data-role="SELLER">
+                                            <input type="radio" name="role" value="SELLER" id="roleSeller">
+                                            <span class="role-content">
+                                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                                    <path d="M3 9L12 2L21 9V20C21 20.5304 20.7893 21.0391 20.4142 21.4142C20.0391 21.7893 19.5304 22 19 22H5C4.46957 22 3.96086 21.7893 3.58579 21.4142C3.21071 21.0391 3 20.5304 3 20V9Z" stroke="currentColor" stroke-width="2"/>
+                                                    <path d="M9 22V12H15V22" stroke="currentColor" stroke-width="2"/>
+                                                </svg>
+                                                <span class="role-text">
+                                                    <strong>Berjualan</strong>
+                                                    <small>Saya ingin membuka toko</small>
+                                                </span>
+                                            </span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Step 3: Password -->
+                            <div class="form-step" id="step-3">
+                                <div class="form-group">
+                                    <label for="password">Kata Sandi</label>
+                                    <div class="password-input-wrapper">
+                                        <input type="password" id="password" name="password" placeholder="Buat kata sandi" autocomplete="new-password" maxlength="255">
+                                        <button type="button" class="toggle-password" tabindex="-1" aria-label="Toggle password visibility">
+                                            <svg class="eye-open" width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                                <path d="M10 4C5 4 1.73 7.11 1 10c.73 2.89 4 6 9 6s8.27-3.11 9-6c-.73-2.89-4-6-9-6zm0 10c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zm0-6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/>
+                                            </svg>
+                                            <svg class="eye-closed hidden" width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                                <path d="M10 4c5 0 8.27 3.11 9 6-0.18 0.71-0.55 1.58-1.09 2.5l-1.42-1.42C16.82 10.42 17 9.75 17 10c-0.73 2.89-4 6-9 6-1.35 0-2.62-0.26-3.77-0.72l-1.48-1.48C3.5 12.62 4 11.35 4 10c0.73-2.89 4-6 9-6m0 10c0.37 0 0.72-0.07 1.05-0.18l-1.42-1.42c-0.88 0.22-1.77-0.22-2.12-1.05l-1.42-1.42C5.93 9.28 6 9.63 6 10c0 2.21 1.79 4 4 4M2 1.27l2.28 2.28C3.08 4.42 2.12 5.64 1 10c0.73 2.89 4 6 9 6 1.55 0 3.03-0.3 4.38-0.84l0.42 0.42L17.73 19 19 17.73 3.27 2 2 1.27z"/>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                    <div class="field-error" id="password-error"></div>
+                                    <div class="password-requirements">
+                                        <small class="req-item" id="req-length">
+                                            <svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+                                            Minimal 8 karakter
+                                        </small>
+                                        <small class="req-item" id="req-upper">
+                                            <svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+                                            Huruf kapital (A-Z)
+                                        </small>
+                                        <small class="req-item" id="req-lower">
+                                            <svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+                                            Huruf kecil (a-z)
+                                        </small>
+                                        <small class="req-item" id="req-number">
+                                            <svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+                                            Angka (0-9)
+                                        </small>
+                                        <small class="req-item" id="req-special">
+                                            <svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+                                            Simbol (@$!%*?&#)
+                                        </small>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="confirm_password">Konfirmasi Kata Sandi</label>
+                                    <div class="password-input-wrapper">
+                                        <input type="password" id="confirm_password" name="confirm_password" placeholder="Ulangi kata sandi" autocomplete="new-password" maxlength="255">
+                                        <button type="button" class="toggle-password" tabindex="-1" aria-label="Toggle password visibility">
+                                            <svg class="eye-open" width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                                <path d="M10 4C5 4 1.73 7.11 1 10c.73 2.89 4 6 9 6s8.27-3.11 9-6c-.73-2.89-4-6-9-6zm0 10c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zm0-6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/>
+                                            </svg>
+                                            <svg class="eye-closed hidden" width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                                <path d="M10 4c5 0 8.27 3.11 9 6-0.18 0.71-0.55 1.58-1.09 2.5l-1.42-1.42C16.82 10.42 17 9.75 17 10c-0.73 2.89-4 6-9 6-1.35 0-2.62-0.26-3.77-0.72l-1.48-1.48C3.5 12.62 4 11.35 4 10c0.73-2.89 4-6 9-6m0 10c0.37 0 0.72-0.07 1.05-0.18l-1.42-1.42c-0.88 0.22-1.77-0.22-2.12-1.05l-1.42-1.42C5.93 9.28 6 9.63 6 10c0 2.21 1.79 4 4 4M2 1.27l2.28 2.28C3.08 4.42 2.12 5.64 1 10c0.73 2.89 4 6 9 6 1.55 0 3.03-0.3 4.38-0.84l0.42 0.42L17.73 19 19 17.73 3.27 2 2 1.27z"/>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                    <div class="field-error" id="confirm-password-error"></div>
+                                    <div class="field-success" id="confirm-password-success"></div>
+                                </div>
+                            </div>
+
+                            <!-- Step 4: Store Info (Seller Only) -->
+                            <div class="form-step" id="step-4">
+                                <div class="form-group">
+                                    <label for="store_name">Nama Toko</label>
+                                    <input type="text" id="store_name" name="store_name" maxlength="100" placeholder="Masukkan nama toko Anda">
+                                    <div class="field-error" id="store-name-error"></div>
+                                    <div class="field-success" id="store-name-success"></div>
+                                    <small class="input-hint">Maksimal 100 karakter</small>
+                                </div>
+                                <div class="form-group">
+                                    <label for="store_description">Deskripsi Toko</label>
+                                    <div id="quill-editor" class="quill-editor-container"></div>
+                                    <input type="hidden" id="store_description" name="store_description">
+                                    <div class="field-error" id="store-description-error"></div>
+                                    <small class="input-hint">Ceritakan tentang toko Anda. Gunakan formatting seperti bold, italic, list, dll.</small>
+                                </div>
+                                <div class="form-group">
+                                    <label for="store_logo">Logo Toko <span class="required-asterisk">*</span></label>
+                                    <div class="file-upload-area" id="fileUploadArea">
+                                        <input type="file" id="store_logo" name="store_logo" accept="image/jpeg,image/png,image/jpg,image/webp">
+                                        <div class="file-upload-content">
+                                            <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                                                <path d="M24 8L24 32M24 8L16 16M24 8L32 16" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                                                <path d="M8 32L8 36C8 38.2091 9.79086 40 12 40L36 40C38.2091 40 40 38.2091 40 36L40 32" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                                            </svg>
+                                            <p class="upload-title">Pilih file atau drag & drop di sini</p>
+                                            <p class="upload-subtitle">JPG, PNG, WEBP (Maks. 2MB)</p>
+                                            <span class="file-name-display" id="fileName"></span>
+                                        </div>
+                                    </div>
+                                    <div class="field-error" id="store-logo-error"></div>
+                                </div>
+                            </div>
+
+                            <!-- Action Button -->
+                            <div class="form-actions">
+                                <button type="button" id="nextBtn" class="btn-primary" disabled>
+                                    <span>Lanjut</span>
+                                    <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                        <path d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"/>
+                                    </svg>
+                                </button>
+                                <button type="submit" id="submitBtn" class="btn-primary hidden" disabled>
+                                    <span>Daftar Sekarang</span>
+                                </button>
+                            </div>
+                        </form>
+
+                        <footer class="form-footer">
+                            <p>Sudah punya akun? <a href="/login">Masuk di sini</a></p>
+                        </footer>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">© 2025, Nimonspedia LLC</footer>
+
+    <div id="app-toast" class="app-toast" role="alert" aria-live="assertive" aria-atomic="true">
+        <span class="app-toast__message"></span>
+    </div>
+
+    <script src="https://cdn.quilljs.com/1.3.6/quill.min.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/ajax-utils.js"></script>
+    <script src="js/multistep-register.js"></script>
+</body>
+</html>

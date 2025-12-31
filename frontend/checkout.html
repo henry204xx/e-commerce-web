@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Nimonspedia</title>
+    <link rel="icon" type="image/x-icon" href="/public/favicon.ico">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/checkout.css">
+</head>
+<body>
+    <div id="navbarContainer"></div>
+
+    <main class="checkout-page">
+        <div class="container">
+            <!-- Breadcrumb -->
+            <nav class="breadcrumb">
+                <a href="/">Beranda</a>
+                <span class="separator">/</span>
+                <a href="/cart">Keranjang</a>
+                <span class="separator">/</span>
+                <span>Checkout</span>
+            </nav>
+
+            <h1 class="page-title">Checkout</h1>
+
+            <!-- Loading State -->
+            <div id="loadingState" class="loading-state">
+                <div class="loading-spinner"></div>
+                <p>Memuat data checkout...</p>
+            </div>
+
+            <!-- Error State -->
+            <div id="errorState" class="error-state hidden">
+                <div class="error-icon">
+                    <svg width="80" height="80" viewBox="0 0 24 24" fill="none">
+                        <path d="M12 8V12M12 16H12.01M21 12C21 16.97 16.97 21 12 21C7.03 21 3 16.97 3 12C3 7.03 7.03 3 12 3C16.97 3 21 7.03 21 12Z" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                </div>
+                <h2>Terjadi Kesalahan</h2>
+                <p id="errorMessage">Gagal memuat data checkout</p>
+                <a href="/cart" class="btn-secondary">Kembali ke Keranjang</a>
+            </div>
+
+            <!-- Checkout Content -->
+            <div id="checkoutContent" class="checkout-content hidden">
+                <div class="checkout-layout">
+                    <!-- Left Column -->
+                    <div class="checkout-main">
+                        <!-- Shipping Address -->
+                        <section class="checkout-section">
+                            <div class="section-header">
+                                <h2>Alamat Pengiriman</h2>
+                                <button id="editAddressBtn" class="btn-text">Ubah</button>
+                            </div>
+                            <div class="address-display" id="addressDisplay">
+                                <p id="recipientName"></p>
+                                <p id="shippingAddress"></p>
+                            </div>
+                            <div class="address-edit hidden" id="addressEdit">
+                                <div class="form-group">
+                                    <label for="editName">Nama Penerima</label>
+                                    <input type="text" id="editName" class="form-input" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="editAddress">Alamat Lengkap</label>
+                                    <textarea id="editAddress" class="form-input" rows="3" required></textarea>
+                                </div>
+                                <div class="address-actions">
+                                    <button id="cancelAddressBtn" class="btn-secondary">Batal</button>
+                                    <button id="saveAddressBtn" class="btn-primary">Simpan</button>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Order Items -->
+                        <section class="checkout-section">
+                            <h2>Produk yang Dibeli</h2>
+                            <div id="orderItems" class="order-items"></div>
+                        </section>
+                    </div>
+
+                    <!-- Right Column - Summary -->
+                    <div class="checkout-sidebar">
+                        <!-- Balance Info -->
+                        <div class="balance-card">
+                            <h3>Informasi Saldo</h3>
+                            <div class="balance-info">
+                                <div class="balance-row">
+                                    <span>Saldo Saat Ini:</span>
+                                    <span id="currentBalance" class="balance-amount">Rp 0</span>
+                                </div>
+                                <div class="balance-row">
+                                    <span>Total Belanja:</span>
+                                    <span id="totalAmount" class="balance-amount">Rp 0</span>
+                                </div>
+                                <div class="balance-divider"></div>
+                                <div class="balance-row final">
+                                    <span>Saldo Setelah Checkout:</span>
+                                    <span id="remainingBalance" class="balance-amount">Rp 0</span>
+                                </div>
+                            </div>
+                            <div id="balanceWarning" class="balance-warning hidden">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                    <path d="M12 8V12M12 16H12.01M21 12C21 16.97 16.97 21 12 21C7.03 21 3 16.97 3 12C3 7.03 7.03 3 12 3C16.97 3 21 7.03 21 12Z" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                                <p>Saldo Anda tidak mencukupi untuk melakukan transaksi ini.</p>
+                                <button id="topupBtn" class="btn-link">Top-up Saldo</button>
+                            </div>
+                        </div>
+
+                        <!-- Order Summary -->
+                        <div class="summary-card">
+                            <h3>Ringkasan Pesanan</h3>
+                            <div class="summary-details">
+                                <div class="summary-row">
+                                    <span>Total Item:</span>
+                                    <span id="summaryItemCount">0</span>
+                                </div>
+                                <div class="summary-row">
+                                    <span>Total Toko:</span>
+                                    <span id="summaryStoreCount">0</span>
+                                </div>
+                                <div class="summary-divider"></div>
+                                <div class="summary-row grand-total">
+                                    <span>Total Keseluruhan:</span>
+                                    <span id="summaryGrandTotal">Rp 0</span>
+                                </div>
+                            </div>
+
+                            <button id="checkoutBtn" class="btn-primary btn-large" disabled>
+                                <span class="btn-text">Proses Checkout</span>
+                                <span class="btn-loading hidden">
+                                    <div class="loading-spinner"></div>
+                                </span>
+                            </button>
+
+                            <div class="checkout-note">
+                                <p><small>* Pesanan akan dibuat terpisah untuk setiap toko</small></p>
+                                <p><small>* Saldo akan di-hold hingga pesanan dikonfirmasi</small></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Confirmation Modal -->
+    <div id="confirmModal" class="modal hidden">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Konfirmasi Checkout</h3>
+                <button id="closeConfirmModal" class="modal-close" aria-label="Tutup">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p>Apakah Anda yakin ingin melanjutkan checkout?</p>
+                <div class="confirm-details">
+                    <div class="detail-row">
+                        <span>Total Item:</span>
+                        <span id="confirmItemCount"></span>
+                    </div>
+                    <div class="detail-row">
+                        <span>Total Toko:</span>
+                        <span id="confirmStoreCount"></span>
+                    </div>
+                    <div class="detail-row">
+                        <span>Total Pembayaran:</span>
+                        <strong id="confirmTotal"></strong>
+                    </div>
+                </div>
+                <p class="confirm-note">Saldo Anda akan di-hold hingga pesanan dikonfirmasi oleh penjual.</p>
+            </div>
+            <div class="modal-footer">
+                <button id="cancelConfirm" class="btn-secondary">Batal</button>
+                <button id="confirmCheckout" class="btn-primary">
+                    <span class="btn-text">Ya, Checkout</span>
+                    <span class="btn-loading hidden">
+                        <div class="loading-spinner"></div>
+                    </span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden">
+        <div class="toast-content">
+            <div class="toast-icon">
+                <svg class="toast-success" width="20" height="20" viewBox="0 0 24 24" fill="none">
+                    <path d="M9 12L11 14L15 10M21 12C21 16.97 16.97 21 12 21C7.03 21 3 16.97 3 12C3 7.03 7.03 3 12 3C16.97 3 21 7.03 21 12Z" stroke="currentColor" stroke-width="2"/>
+                </svg>
+                <svg class="toast-error" width="20" height="20" viewBox="0 0 24 24" fill="none">
+                    <path d="M12 8V12M12 16H12.01M21 12C21 16.97 16.97 21 12 21C7.03 21 3 16.97 3 12C3 7.03 7.03 3 12 3C16.97 3 21 7.03 21 12Z" stroke="currentColor" stroke-width="2"/>
+                </svg>
+            </div>
+            <span id="toastMessage">Berhasil</span>
+        </div>
+    </div>
+    <div id="app-toast" class="app-toast" role="alert" aria-live="assertive" aria-atomic="true">
+        <span class="app-toast__message"></span>
+    </div>
+
+    <template id="orderItemTemplate">
+        <div class="order-item">
+            <div class="item-image">
+                <img src="" alt="" data-order-field="image">
+            </div>
+            <div class="item-details">
+                <h4 class="item-name" data-order-field="name"></h4>
+                <p class="item-price" data-order-field="price"></p>
+                <p class="item-quantity" data-order-field="quantity"></p>
+            </div>
+            <div class="item-subtotal" data-order-field="subtotal"></div>
+        </div>
+    </template>
+
+    <template id="storeGroupTemplate">
+        <div class="store-group">
+            <div class="store-header">
+                <h3 data-store-field="name"></h3>
+                <p class="store-total" data-store-field="total"></p>
+            </div>
+            <div data-store-field="itemsContainer"></div>
+        </div>
+    </template>
+
+    <!-- Hidden form  -->
+    <form id="checkoutForm" class="hidden" method="post" action="/checkout">
+        <input type="hidden" name="shipping_name" id="shipping_name_input">
+        <input type="hidden" name="shipping_address" id="shipping_address_input">
+    </form>
+
+    <!-- Hidden form -->
+    <form id="checkoutForm" class="hidden" method="post" action="/checkout">
+        <input type="hidden" id="shipping_name_input" name="shipping_name" value="" />
+        <input type="hidden" id="shipping_address_input" name="shipping_address" value="" />
+    </form>
+
+    <script src="js/config.js"></script>
+    <script src="js/ajax-utils.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/template-loader.js"></script>
+    <script src="js/navbar.js"></script>
+    <script src="js/checkout.js"></script>
+</body>
+</html>

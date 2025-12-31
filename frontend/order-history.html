@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Riwayat Pesanan - Nimonspedia</title>
+    <link rel="icon" type="image/x-icon" href="/public/favicon.ico">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/order-history.css">
+</head>
+<body>
+    <div id="navbarContainer"></div>
+
+    <main class="order-history-page">
+        <div class="container">
+            <!-- Breadcrumb -->
+            <nav class="breadcrumb">
+                <a href="/">Beranda</a>
+                <span class="separator">/</span>
+                <span>Riwayat Pesanan</span>
+            </nav>
+
+            <h1 class="page-title">Riwayat Pesanan</h1>
+
+            <!-- Filters and Sort -->
+            <div id="filterControls" class="filter-controls hidden">
+                <div class="filter-group">
+                    <label for="statusFilter">Filter Status:</label>
+                    <select id="statusFilter" class="filter-select">
+                        <option value="all">Semua</option>
+                        <option value="waiting_approval">Menunggu Konfirmasi</option>
+                        <option value="approved">Disetujui</option>
+                        <option value="on_delivery">Dalam Pengiriman</option>
+                        <option value="received">Diterima</option>
+                        <option value="rejected">Ditolak</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="sortOrder">Urutkan:</label>
+                    <select id="sortOrder" class="filter-select">
+                        <option value="newest">Terbaru</option>
+                        <option value="oldest">Terlama</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Loading State -->
+            <div id="loadingState" class="loading-state">
+                <div class="loading-spinner"></div>
+                <p>Memuat riwayat pesanan...</p>
+            </div>
+
+            <!-- Empty State -->
+            <div id="emptyState" class="empty-state hidden">
+                <div class="empty-icon">
+                    <svg width="120" height="120" viewBox="0 0 24 24" fill="none">
+                        <path d="M9 5H7C6.4 5 6 5.4 6 6V18C6 18.6 6.4 19 7 19H17C17.6 19 18 18.6 18 18V6C18 5.4 17.6 5 17 5H15M9 5C9 5.6 9.4 6 10 6H14C14.6 6 15 5.6 15 5M9 5C9 4.4 9.4 4 10 4H14C14.6 4 15 4.4 15 5" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                </div>
+                <h2>Belum Ada Pesanan</h2>
+                <p>Anda belum melakukan pemesanan apapun</p>
+                <a href="/products" class="btn-primary">Mulai Belanja</a>
+            </div>
+
+            <!-- Orders List -->
+            <div id="ordersContent" class="orders-content hidden">
+                <div id="ordersList" class="orders-list"></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Order Detail Modal -->
+    <div id="orderModal" class="modal hidden">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Detail Pesanan</h2>
+                <button class="modal-close" aria-label="Close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="orderDetails"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div id="confirmModal" class="modal hidden">
+        <div class="modal-overlay"></div>
+        <div class="modal-content modal-confirm">
+            <div class="modal-header">
+                <h2>Konfirmasi Penerimaan</h2>
+                <button class="modal-close" aria-label="Close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="confirm-message">
+                    <div class="confirm-icon">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
+                            <path d="M9 12L11 14L15 10M21 12C21 16.97 16.97 21 12 21C7.03 21 3 16.97 3 12C3 7.03 7.03 3 12 3C16.97 3 21 7.03 21 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <p>Apakah Anda yakin barang sudah diterima?</p>
+                </div>
+                <div class="confirm-actions">
+                    <button class="btn-cancel" id="confirmCancel">Batal</button>
+                    <button class="btn-confirm-action" id="confirmOk">Ya, Sudah Diterima</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden">
+        <div class="toast-content">
+            <div class="toast-icon">
+                <svg class="toast-success" width="20" height="20" viewBox="0 0 24 24" fill="none">
+                    <path d="M9 12L11 14L15 10M21 12C21 16.97 16.97 21 12 21C7.03 21 3 16.97 3 12C3 7.03 7.03 3 12 3C16.97 3 21 7.03 21 12Z" stroke="currentColor" stroke-width="2"/>
+                </svg>
+                <svg class="toast-error" width="20" height="20" viewBox="0 0 24 24" fill="none">
+                    <path d="M12 8V12M12 16H12.01M21 12C21 16.97 16.97 21 12 21C7.03 21 3 16.97 3 12C3 7.03 7.03 3 12 3C16.97 3 21 7.03 21 12Z" stroke="currentColor" stroke-width="2"/>
+                </svg>
+            </div>
+            <span id="toastMessage">Berhasil</span>
+        </div>
+    </div>
+
+    <template id="orderCardTemplate">
+        <div class="order-card">
+            <div class="order-header">
+                <div class="order-info">
+                    <span class="order-id" data-order-field="orderId"></span>
+                    <span class="order-date" data-order-field="date"></span>
+                </div>
+                <div class="order-status-badge" data-order-field="statusBadge"></div>
+            </div>
+            <div class="order-body">
+                <div class="order-store-name">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                        <path d="M3 9L12 2L21 9V20C21 20.6 20.6 21 20 21H4C3.4 21 3 20.6 3 20V9Z" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                    <a href="" class="store-name-link" data-order-field="storeLink"></a>
+                </div>
+                
+                <div class="order-products" data-order-field="products"></div>
+                
+                <div class="order-summary">
+                    <div class="summary-left">
+                        <span class="item-count" data-order-field="itemCount"></span>
+                    </div>
+                    <div class="order-total" data-order-field="totalPrice"></div>
+                </div>
+                
+                <div class="delivery-info hidden" data-order-field="deliveryInfo">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                        <path d="M12 8V12L15 15M21 12C21 16.97 16.97 21 12 21C7.03 21 3 16.97 3 12C3 7.03 7.03 3 12 3C16.97 3 21 7.03 21 12Z" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                    <span data-order-field="deliveryTime"></span>
+                </div>
+                
+                <div class="order-reject-info hidden" data-order-field="rejectInfo">
+                    <div class="refund-badge">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                            <path d="M12 8V12M12 16H12.01M21 12C21 16.97 16.97 21 12 21C7.03 21 3 16.97 3 12C3 7.03 7.03 3 12 3C16.97 3 21 7.03 21 12Z" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                        <span data-order-field="refundAmount"></span>
+                    </div>
+                    <div class="reject-reason">
+                        <strong>Alasan Penolakan:</strong> <span data-order-field="rejectReason"></span>
+                    </div>
+                </div>
+                
+                <div class="order-actions">
+                    <button class="btn-detail" data-order-field="detailBtn">
+                        Lihat Detail
+                    </button>
+                    <button class="btn-confirm hidden" data-order-field="confirmBtn">
+                        Konfirmasi Penerimaan
+                    </button>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <template id="productThumbnailTemplate">
+        <div class="product-thumbnail">
+            <img src="" alt="" data-product-field="image">
+            <div class="product-info">
+                <span class="product-name" data-product-field="name"></span>
+                <span class="product-qty" data-product-field="quantity"></span>
+            </div>
+        </div>
+    </template>
+
+    <template id="orderDetailTemplate">
+        <div class="order-detail-content">
+            <div class="detail-header">
+                <div>
+                    <h3 data-detail-field="orderId"></h3>
+                    <p class="order-date" data-detail-field="date"></p>
+                </div>
+                <div class="order-status-badge" data-detail-field="statusBadge"></div>
+            </div>
+            
+            <div class="detail-section">
+                <h3>Informasi Toko</h3>
+                <div class="store-info">
+                    <strong><a href="" class="store-name-link" data-detail-field="storeLink"></a></strong>
+                    <p data-detail-field="storeDescription"></p>
+                </div>
+            </div>
+            
+            <div class="detail-section">
+                <h3>Produk yang Dibeli</h3>
+                <div class="order-items" data-detail-field="items"></div>
+                <div class="order-total-detail">
+                    <strong>Total Pembayaran:</strong>
+                    <span data-detail-field="totalPrice"></span>
+                </div>
+            </div>
+            
+            <div class="detail-section">
+                <h3>Alamat Pengiriman</h3>
+                <p class="shipping-address" data-detail-field="shippingAddress"></p>
+            </div>
+            
+            <div class="detail-section hidden" data-detail-field="deliverySection">
+                <h3>Estimasi Pengiriman</h3>
+                <p class="delivery-time" data-detail-field="deliveryTime"></p>
+                <p class="confirmation-note hidden" data-detail-field="confirmationNote">Waktu pengiriman telah terlewati. Mohon konfirmasi penerimaan barang.</p>
+            </div>
+            
+            <div class="detail-section reject-section hidden" data-detail-field="rejectSection">
+                <h3>Informasi Penolakan</h3>
+                <div class="refund-info">
+                    <div class="refund-amount">
+                        <strong>Dana Dikembalikan:</strong>
+                        <span data-detail-field="refundAmount"></span>
+                    </div>
+                    <div class="reject-reason">
+                        <strong>Alasan Penolakan:</strong>
+                        <p data-detail-field="rejectReason"></p>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="btn-confirm-modal hidden" data-detail-field="confirmBtn">
+                Konfirmasi Penerimaan Barang
+            </button>
+        </div>
+    </template>
+
+    <template id="orderItemTemplate">
+        <div class="order-item">
+            <img src="" alt="" data-item-field="image">
+            <div class="item-info">
+                <h4 data-item-field="name"></h4>
+                <p data-item-field="description"></p>
+                <div class="item-price">
+                    <span class="qty" data-item-field="priceQty"></span>
+                    <span class="subtotal" data-item-field="subtotal"></span>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <script src="js/config.js"></script>
+    <script src="js/ajax-utils.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/template-loader.js"></script>
+    <script src="js/navbar.js"></script>
+    <script src="js/order-history.js"></script>
+</body>
+</html>

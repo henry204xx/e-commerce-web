@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Toko - Nimonspedia</title>
+    <link rel="icon" type="image/x-icon" href="/public/favicon.ico">
+    <link rel="stylesheet" href="/css/base.css">
+    <link rel="stylesheet" href="/css/navbar.css">
+    <link rel="stylesheet" href="/css/seller-common.css">
+    <link rel="stylesheet" href="/css/seller-orders.css"> </head>
+<body>
+    <div id="navbarContainer"></div>
+    <main class="seller-container">
+        <section class="seller-card">
+            <h1 class="seller-section-title">Order Management</h1>
+            <div id="orderAlert" class="seller-alert seller-hidden"></div>
+            
+            <div class="order-toolbar">
+                <div class="order-tabs" id="statusTabs">
+                    <button class="order-tab-btn active" data-status="all">Semua</button>
+                    <button class="order-tab-btn" data-status="waiting_approval">Menunggu</button>
+                    <button class="order-tab-btn" data-status="approved">Disetujui</button>
+                    <button class="order-tab-btn" data-status="on_delivery">Dikirim</button>
+                    <button class="order-tab-btn" data-status="received">Diterima</button>
+                    <button class="order-tab-btn" data-status="rejected">Ditolak</button>
+                </div>
+                <div class="order-search">
+                    <input type="text" id="searchInput" class="seller-input" placeholder="Cari Order ID atau Nama Buyer...">
+                </div>
+            </div>
+
+            <div id="orderLoading" class="seller-loading">
+                <div class="seller-loading-spinner"></div>
+                <span>Memuat pesanan...</span>
+            </div>
+
+            <div id="orderContent" class="seller-hidden">
+                <div class="order-table-container">
+                    <table class="order-table">
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Tanggal</th>
+                                <th>Pembeli</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="orderTableBody"></tbody>
+                    </table>
+                </div>
+                <div id="orderEmptyState" class="order-empty-state seller-hidden">
+                    <p>Tidak ada pesanan untuk status ini.</p>
+                </div>
+                <div class="order-pagination" id="orderPagination">
+                    <div class="order-pagination-left">
+                        <div id="orderPaginationInfo"></div>
+                        <div class="order-pagination-per-page">
+                            <label for="orderPerPageSelect" class="order-pagination-label">Items per halaman:</label>
+                            <select id="orderPerPageSelect" class="seller-select">
+                                <option value="4">4</option>
+                                <option value="8" selected>8</option>
+                                <option value="12">12</option>
+                                <option value="20">20</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="order-pagination-buttons">
+                        <button type="button" id="orderPrevPageButton">Sebelumnya</button>
+                        <span id="orderPageStatus" class="order-page-status"></span>
+                        <button type="button" id="orderNextPageButton">Berikutnya</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="seller-mobile-bottom-nav">
+        <div class="seller-mobile-nav-items">
+            <a href="/seller-dashboard" class="seller-mobile-nav-item">
+                <svg class="seller-mobile-nav-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M9 22V12h6v10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span class="seller-mobile-nav-label">Dashboard</span>
+            </a>
+            <a href="/seller-products" class="seller-mobile-nav-item">
+                <svg class="seller-mobile-nav-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span class="seller-mobile-nav-label">Produk</span>
+            </a>
+            <a href="/seller-orders" class="seller-mobile-nav-item active">
+                <svg class="seller-mobile-nav-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M9 11l3 3L22 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span class="seller-mobile-nav-label">Orders</span>
+            </a>
+            <button type="button" class="seller-mobile-nav-item" id="mobileLogoutButton">
+                <svg class="seller-mobile-nav-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span class="seller-mobile-nav-label">Logout</span>
+            </button>
+        </div>
+    </nav>
+
+    <div id="modalBackdrop" class="modal-backdrop seller-hidden">
+        
+        <div id="detailModal" class="modal seller-hidden">
+            <div class="modal-header">
+                <h3 class="modal-title" id="detailModalTitle">Detail Order #</h3>
+                <button class="modal-close" data-modal-id="detailModal">&times;</button>
+            </div>
+            <div class="modal-body" id="detailModalBody">
+                </div>
+        </div>
+
+        <div id="rejectModal" class="modal seller-hidden">
+            <div class="modal-header">
+                <h3 class="modal-title" id="rejectModalTitle">Tolak Pesanan #</h3>
+                <button class="modal-close" data-modal-id="rejectModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Uang akan dikembalikan ke pembeli dan stok produk akan dikembalikan. Anda harus menyertakan alasan penolakan.</p>
+                <div class="form-group">
+                    <label for="rejectReason">Alasan Penolakan</label>
+                    <textarea id="rejectReason" class="seller-textarea" rows="4"></textarea>
+                    <small class="form-error-msg" id="error_rejectReason"></small>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="seller-outline-btn modal-close" data-modal-id="rejectModal">Batal</button>
+                <button type="button" class="seller-danger-btn" id="confirmRejectButton">Tolak Pesanan</button>
+            </div>
+        </div>
+
+        <div id="approveModal" class="modal seller-hidden">
+            <div class="modal-header">
+                <h3 class="modal-title" id="approveModalTitle">Setujui Pesanan #</h3>
+                <button class="modal-close" data-modal-id="approveModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Apakah Anda yakin ingin menyetujui pesanan ini? Pesanan akan diproses dan siap untuk dikirim.</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="seller-outline-btn modal-close" data-modal-id="approveModal">Batal</button>
+                <button type="button" class="seller-primary-btn" id="confirmApproveButton">Setujui Pesanan</button>
+            </div>
+        </div>
+
+        <div id="shipModal" class="modal seller-hidden">
+            <div class="modal-header">
+                <h3 class="modal-title" id="shipModalTitle">Atur Pengiriman #</h3>
+                <button class="modal-close" data-modal-id="shipModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Masukkan estimasi waktu barang sampai ke pembeli.</p>
+                <div class="form-group">
+                    <label for="deliveryTime">Estimasi Tiba (Tanggal dan Waktu)</label>
+                    <input type="datetime-local" id="deliveryTime" class="seller-input">
+                    <small class="form-error-msg" id="error_deliveryTime"></small>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="seller-outline-btn modal-close" data-modal-id="shipModal">Batal</button>
+                <button type="button" class="seller-primary-btn" id="confirmShipButton">Kirim Pesanan</button>
+            </div>
+        </div>
+    </div>
+    
+    <div id="toastNotification" class="toast hidden">
+        <div class="toast-content">
+            <div class="toast-icon">
+                <svg class="toast-success" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M9 12L11 14L15 10M21 12C21 16.97 16.97 21 12 21C7.03 21 3 16.97 3 12C3 7.03 7.03 3 12 3C16.97 3 21 7.03 21 12Z" stroke="currentColor" stroke-width="2"/>
+                </svg>
+                <svg class="toast-error" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M12 8V12M12 16H12.01M21 12C21 16.97 16.97 21 12 21C7.03 21 3 16.97 3 12C3 7.03 7.03 3 12 3C16.97 3 21 7.03 21 12Z" stroke="currentColor" stroke-width="2"/>
+                </svg>
+            </div>
+            <span id="toastMessage">Berhasil</span>
+        </div>
+    </div>
+
+    <div id="app-toast" class="app-toast" role="alert" aria-live="assertive" aria-atomic="true">
+        <span class="app-toast__message"></span>
+    </div>
+    <script src="/js/config.js"></script>
+    <script src="/js/ajax-utils.js"></script>
+    <script src="/js/template-loader.js"></script>
+    <script src="/js/navbar.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/seller-orders.js"></script> </body>
+</html>

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keranjang Belanja - Nimonspedia</title>
+    <link rel="icon" type="image/x-icon" href="/public/favicon.ico">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/cart.css">
+</head>
+<body>
+    <div id="navbarContainer"></div>
+
+    <main class="cart-page">
+        <div class="container">
+            <!-- Breadcrumb -->
+            <nav class="breadcrumb">
+                <a href="/">Beranda</a>
+                <span class="separator">/</span>
+                <span>Keranjang Belanja</span>
+            </nav>
+
+            <h1 class="page-title">Keranjang Belanja</h1>
+
+            <!-- Loading State -->
+            <div id="loadingState" class="loading-state">
+                <div class="loading-spinner"></div>
+                <p>Memuat keranjang belanja...</p>
+            </div>
+
+            <!-- Empty State -->
+            <div id="emptyState" class="empty-state hidden">
+                <div class="empty-icon">
+                    <svg width="120" height="120" viewBox="0 0 24 24" fill="none">
+                        <path d="M3 3H5L5.4 5M7 13H17L21 5H5.4M7 13L5.4 5M7 13L4.7 15.3C4.3 15.7 4.6 16.4 5.2 16.4H17M17 13V16.4M9 19C9 19.6 8.6 20 8 20C7.4 20 7 19.6 7 19C7 18.4 7.4 18 8 18C8.6 18 9 18.4 9 19ZM17 19C17 19.6 16.6 20 16 20C15.4 20 15 19.6 15 19C15 18.4 15.4 18 16 18C16.6 18 17 18.4 17 19Z" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                </div>
+                <h2>Keranjang Belanja Kosong</h2>
+                <p>Anda belum menambahkan produk apapun ke keranjang belanja</p>
+                <a href="/products" class="btn-primary">Mulai Belanja</a>
+            </div>
+
+            <!-- Guest State -->
+            <div id="guestState" class="guest-state hidden">
+                <div class="guest-icon">
+                    <svg width="120" height="120" viewBox="0 0 24 24" fill="none">
+                        <path d="M20 21V19C20 17.9 19.1 17 18 17H6C4.9 17 4 17.9 4 19V21M16 7C16 9.2 14.2 11 12 11C9.8 11 8 9.2 8 7C8 4.8 9.8 3 12 3C14.2 3 16 4.8 16 7Z" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                </div>
+                <h2>Silakan Masuk Terlebih Dahulu</h2>
+                <p>Anda perlu masuk ke akun untuk melihat keranjang belanja</p>
+                <div class="guest-actions">
+                    <a href="/login" class="btn-primary">Masuk</a>
+                    <a href="/register" class="btn-secondary">Daftar</a>
+                </div>
+            </div>
+
+            <!-- Cart Content -->
+            <div id="cartContent" class="cart-content hidden">
+                <div class="cart-layout">
+                    <!-- Cart Items -->
+                    <div class="cart-items">
+                        <div id="cartStores"></div>
+                    </div>
+
+                    <!-- Cart Summary -->
+                    <div class="cart-summary">
+                        <div class="summary-card">
+                            <h3>Ringkasan Belanja</h3>
+                            
+                            <div class="summary-details">
+                                <div class="summary-row">
+                                    <span>Total Item:</span>
+                                    <span id="summaryItemCount">0</span>
+                                </div>
+                                <div class="summary-row">
+                                    <span>Total Toko:</span>
+                                    <span id="summaryStoreCount">0</span>
+                                </div>
+                                <div class="summary-divider"></div>
+                                <div class="summary-row grand-total">
+                                    <span>Total Keseluruhan:</span>
+                                    <span id="summaryGrandTotal">Rp 0</span>
+                                </div>
+                            </div>
+
+                            <button id="checkoutBtn" class="btn-primary btn-large checkout-btn" disabled>
+                                <span class="btn-text">Lanjut ke Checkout</span>
+                                <span class="btn-loading hidden">
+                                    <div class="loading-spinner"></div>
+                                </span>
+                            </button>
+
+                            <div class="checkout-note">
+                                <p><small>* Checkout akan dilakukan terpisah untuk setiap toko</small></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Delete Confirmation Modal -->
+    <div id="deleteModal" class="modal hidden">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Konfirmasi Hapus</h3>
+                <button id="closeDeleteModal" class="modal-close" aria-label="Tutup">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p>Apakah Anda yakin ingin menghapus <strong id="deleteProductName"></strong> dari keranjang?</p>
+            </div>
+            <div class="modal-footer">
+                <button id="cancelDelete" class="btn-secondary">Batal</button>
+                <button id="confirmDelete" class="btn-secondary">
+                    <span class="btn-text">Hapus</span>
+                    <span class="btn-loading hidden">
+                        <div class="loading-spinner"></div>
+                    </span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden">
+        <div class="toast-content">
+            <div class="toast-icon">
+                <svg class="toast-success" width="20" height="20" viewBox="0 0 24 24" fill="none">
+                    <path d="M9 12L11 14L15 10M21 12C21 16.97 16.97 21 12 21C7.03 21 3 16.97 3 12C3 7.03 7.03 3 12 3C16.97 3 21 7.03 21 12Z" stroke="currentColor" stroke-width="2"/>
+                </svg>
+                <svg class="toast-error" width="20" height="20" viewBox="0 0 24 24" fill="none">
+                    <path d="M12 8V12M12 16H12.01M21 12C21 16.97 16.97 21 12 21C7.03 21 3 16.97 3 12C3 7.03 7.03 3 12 3C16.97 3 21 7.03 21 12Z" stroke="currentColor" stroke-width="2"/>
+                </svg>
+            </div>
+            <span id="toastMessage">Berhasil memperbarui keranjang</span>
+        </div>
+    </div>
+    <div id="app-toast" class="app-toast" role="alert" aria-live="assertive" aria-atomic="true">
+        <span class="app-toast__message"></span>
+    </div>
+
+ 
+    <template id="cartItemTemplate">
+        <div class="cart-item">
+            <div class="item-image">
+                <img src="" alt="" data-cart-field="image">
+            </div>
+            
+            <div class="item-details">
+                <h4 class="item-name" data-cart-field="name"></h4>
+                <p class="item-price" data-cart-field="price"></p>
+                <p class="item-stock" data-cart-field="stock"></p>
+            </div>
+            
+            <div class="item-controls">
+                <div class="quantity-controls">
+                    <button class="qty-btn decrease-qty" data-cart-field="decreaseBtn" aria-label="Kurangi jumlah">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                            <path d="M5 12H19" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                    </button>
+                    <input type="number" class="qty-input" min="1" data-cart-field="quantityInput" aria-label="Jumlah produk">
+                    <button class="qty-btn increase-qty" data-cart-field="increaseBtn" aria-label="Tambah jumlah">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                            <path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                    </button>
+                </div>
+                
+                <div class="item-subtotal">
+                    <p class="subtotal-amount" data-cart-field="subtotal"></p>
+                </div>
+                
+                <button class="remove-btn" data-cart-field="removeBtn" aria-label="Hapus dari keranjang">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                        <path d="M3 6H5H21M8 6V4C8 3.4 8.4 3 9 3H15C15.6 3 16 3.4 16 4V6M19 6V20C19 20.6 18.6 21 18 21H6C5.4 21 5 20.6 5 20V6H19Z" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </template>
+
+    <template id="storeGroupTemplate">
+        <div class="store-group">
+            <div class="store-header">
+                <h3><a href="" class="store-name-link" data-store-field="nameLink"></a></h3>
+                <p class="store-total" data-store-field="total"></p>
+            </div>
+            <div class="store-items" data-store-field="itemsContainer"></div>
+        </div>
+    </template>
+
+    <script src="js/config.js"></script>
+    <script src="js/ajax-utils.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/template-loader.js"></script>
+    <script src="js/navbar.js"></script>
+    <script src="js/cart.js"></script>
+</body>
+</html>

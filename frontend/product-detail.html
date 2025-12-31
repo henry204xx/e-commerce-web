@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Produk - Nimonspedia</title>
+    <link rel="icon" type="image/x-icon" href="/public/favicon.ico">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/product-detail.css">
+</head>
+<body>
+    <div id="navbarContainer"></div>
+
+    <main class="product-detail">
+        <div class="container">
+            <!-- Breadcrumb -->
+            <nav class="breadcrumb">
+                <a href="/">Beranda</a>
+                <span class="separator">/</span>
+                <a href="/products">Produk</a>
+                <span class="separator">/</span>
+                <span id="breadcrumbProduct">Detail Produk</span>
+            </nav>
+
+            <div class="product-layout">
+                <!-- Product Images -->
+                <section class="product-images">
+                    <div class="main-image">
+                        <img id="mainImage" src="" alt="Gambar utama produk" loading="eager">
+                    </div>
+                </section>
+
+                <!-- Product Info -->
+                <section class="product-info">
+                    <div class="product-header">
+                        <h1 id="productName">Memuat...</h1>
+                        <div id="productPrice" class="price">-</div>
+                    </div>
+
+                    <div class="product-meta">
+                        <div class="stock-info">
+                            <span id="stockStatus" class="stock-status">Memuat stok...</span>
+                        </div>
+                        <div class="categories">
+                            <span id="productCategories">-</span>
+                        </div>
+                    </div>
+
+                    <div class="product-description">
+                        <h3>Deskripsi Produk</h3>
+                        <div id="productDescription" class="description-content">
+                            <div class="skeleton text"></div>
+                            <div class="skeleton text"></div>
+                            <div class="skeleton text skeleton-short"></div>
+                        </div>
+                    </div>
+
+                    <!-- Add to Cart Form -->
+                    <div id="addToCartSection" class="add-to-cart-section hidden">
+                        <div class="quantity-selector">
+                            <label for="quantity">Jumlah:</label>
+                            <div class="quantity-controls">
+                                <button type="button" id="decreaseQty" class="qty-btn" aria-label="Kurangi jumlah">
+                                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                        <path d="M3 8H13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                    </svg>
+                                </button>
+                                <input type="number" id="quantity" name="quantity" value="1" min="1" max="1" aria-label="Jumlah produk">
+                                <button type="button" id="increaseQty" class="qty-btn" aria-label="Tambah jumlah">
+                                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                        <path d="M8 3V13M3 8H13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                    </svg>
+                                </button>
+                            </div>
+                            <span class="max-stock">Maks: <span id="maxStock">0</span></span>
+                        </div>
+
+                        <button id="addToCartBtn" class="btn-primary btn-large" disabled>
+                            <span class="btn-text">Tambah ke Keranjang</span>
+                            <span class="btn-loading hidden">
+                                <svg class="spinner" width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                    <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" opacity="0.3"/>
+                                    <path d="M12 2C13.3132 2 14.6136 2.25866 15.8268 2.7612C17.0401 3.26375 18.1425 4.00035 19.0711 4.92893C19.9997 5.85752 20.7362 6.95991 21.2388 8.17317C21.7413 9.38642 22 10.6868 22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                </svg>
+                                Menambahkan...
+                            </span>
+                        </button>
+                    </div>
+
+                    <!-- Guest Message -->
+                    <div id="guestMessage" class="guest-message hidden">
+                        <div class="message-card">
+                            <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                                <circle cx="24" cy="24" r="20" stroke="#6d7588" stroke-width="2"/>
+                                <path d="M24 16V24M24 32H24.02" stroke="#6d7588" stroke-width="3" stroke-linecap="round"/>
+                            </svg>
+                            <h3>Login Diperlukan</h3>
+                            <p>Silakan login untuk menambahkan produk ke keranjang belanja</p>
+                            <a href="/login" class="btn-primary">Login Sekarang</a>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Store Info -->
+                <section class="store-info">
+                    <div class="store-card">
+                        <h3>Informasi Toko</h3>
+                        <div class="store-content">
+                            <div class="store-header">
+                                <h4 id="storeName">Memuat...</h4>
+                            </div>
+                            <div class="store-description">
+                                <p id="storeDescription">-</p>
+                            </div>
+                            <div class="store-actions">
+                                <a id="storeLink" href="#" class="btn-secondary btn-small">Lihat Toko</a>
+                                <button id="startChatBtn" class="btn-primary btn-small" style="display: none;">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="margin-right: 4px;">
+                                        <path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                    Start Chat
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Auction Info -->
+                <section id="auctionSection" class="auction-info hidden">
+                    <div class="auction-card">
+                        <div class="auction-header">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" stroke="#03ac0e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <h3>Lelang Tersedia!</h3>
+                        </div>
+                        <p class="auction-description">Produk ini memiliki sesi lelang yang sedang berlangsung.</p>
+                        <button id="goToAuctionBtn" class="btn-primary btn-large">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" style="margin-right: 8px;">
+                                <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M14 2v6h6M16 13H8M16 17H8M10 9H8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            Pergi ke Lelang
+                        </button>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden">
+        <div class="toast-content">
+            <span id="toastMessage">Produk berhasil ditambahkan ke keranjang</span>
+        </div>
+    </div>
+    <div id="app-toast" class="app-toast" role="alert" aria-live="assertive" aria-atomic="true">
+        <span class="app-toast__message"></span>
+    </div>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>© 2025, Nimonspedia LLC</p>
+        </div>
+    </footer>
+
+    <script src="js/config.js"></script>
+    <script src="js/ajax-utils.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/template-loader.js"></script>
+    <script src="js/navbar.js"></script>
+    <script src="js/product-detail.js"></script>
+</body>
+</html>

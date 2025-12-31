@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Toko - Nimonspedia</title>
+    <link rel="icon" type="image/x-icon" href="/public/favicon.ico">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/store-detail.css">
+</head>
+<body>
+    <div id="navbarContainer"></div>
+
+    <main class="store-detail">
+        <div class="container">
+            <!-- Breadcrumb -->
+            <nav class="breadcrumb">
+                <a href="/">Beranda</a>
+                <span class="separator">/</span>
+                <a href="/products">Produk</a>
+                <span class="separator">/</span>
+                <span id="breadcrumbStore">Detail Toko</span>
+            </nav>
+
+            <!-- Store Header -->
+            <section class="store-header">
+                <div class="store-banner">
+                    <div class="store-logo-container">
+                        <img id="storeLogo" src="" alt="Logo toko" class="store-logo">
+                    </div>
+                    <div class="store-info-header">
+                        <h1 id="storeName" class="store-name">Memuat...</h1>
+                        <p id="storeDescription" class="store-description">Memuat deskripsi toko...</p>
+                        <div class="store-meta">
+                            <div class="meta-item">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                    <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                                <span id="productCount">0 produk</span>
+                            </div>
+                            <div class="meta-item">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                    <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                                    <path d="M12 6V12L16 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                </svg>
+                                <span id="storeCreated">Bergabung -</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Search & Filter Controls -->
+            <section class="store-controls">
+                <div class="controls-wrapper">
+                    <div class="search-box">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" class="search-icon">
+                            <circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2"/>
+                            <path d="M21 21L16.65 16.65" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        <input type="text" id="searchInput" placeholder="Cari produk di toko ini..." aria-label="Cari produk">
+                    </div>
+                    
+                    <div class="filters-group">
+                        <select id="categoryFilter" aria-label="Filter berdasarkan kategori">
+                            <option value="">Semua Kategori</option>
+                        </select>
+                        
+                        <div class="price-range">
+                            <input type="number" id="priceMin" placeholder="Min" aria-label="Harga minimum">
+                            <span class="dash">-</span>
+                            <input type="number" id="priceMax" placeholder="Max" aria-label="Harga maksimum">
+                        </div>
+                        
+                        <button id="applyFilters" class="btn-primary">Terapkan</button>
+                        <button id="resetFilters" class="btn-secondary">Reset</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Products Section -->
+            <section class="products-section">
+                <div class="section-header">
+                    <div class="section-title-group">
+                        <h2>Semua Produk</h2>
+                        <span id="productsCount" class="count-badge">0 produk</span>
+                    </div>
+                    <div class="items-per-page">
+                        <label for="itemsPerPage">Tampilkan:</label>
+                        <select id="itemsPerPage" aria-label="Jumlah item per halaman">
+                            <option value="4">4</option>
+                            <option value="8">8</option>
+                            <option value="12" selected>12</option>
+                            <option value="20">20</option>
+                        </select>
+                        <span>per halaman</span>
+                    </div>
+                </div>
+
+                <div id="productsContainer" class="products-grid">
+                    <!-- Products will be rendered here -->
+                </div>
+                
+                <!-- Pagination -->
+                <div id="pagination" class="pagination">
+                    <!-- Pagination buttons will be rendered here -->
+                </div>
+                
+                <!-- Loading State -->
+                <div id="loadingState" class="loading-state hidden">
+                    <div class="spinner"></div>
+                    <p>Memuat produk...</p>
+                </div>
+
+                <!-- Empty State -->
+                <div id="emptyState" class="empty-state hidden">
+                    <div class="empty-icon">
+                        <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+                            <path d="M32 8L8 20L32 32L56 20L32 8Z" stroke="#cbd5e0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M8 44L32 56L56 44" stroke="#cbd5e0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M8 32L32 44L56 32" stroke="#cbd5e0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h3>Tidak ada produk</h3>
+                    <p id="emptyMessage">Toko ini belum memiliki produk atau produk tidak ditemukan dengan filter yang dipilih</p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>© 2025, Nimonspedia LLC</p>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden">
+        <div class="toast-content">
+            <span id="toastMessage"></span>
+        </div>
+    </div>
+    <div id="app-toast" class="app-toast" role="alert" aria-live="assertive" aria-atomic="true">
+        <span class="app-toast__message"></span>
+    </div>
+
+    <template id="productCardTemplate">
+        <div class="product-card">
+            <a href="" class="product-link" data-product-field="link">
+                <div class="product-image">
+                    <img src="" alt="" loading="lazy" data-product-field="image">
+                    <div class="out-of-stock-badge hidden" data-product-field="outOfStockBadge">Habis</div>
+                </div>
+                <div class="product-body">
+                    <h3 class="product-title" data-product-field="title"></h3>
+                    <div class="product-price" data-product-field="price"></div>
+                    <div class="product-categories" data-product-field="categories"></div>
+                    <div class="product-stock" data-product-field="stock"></div>
+                </div>
+            </a>
+        </div>
+    </template>
+
+    <script src="js/config.js"></script>
+    <script src="js/ajax-utils.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/template-loader.js"></script>
+    <script src="js/navbar.js"></script>
+    <script src="js/store-detail.js"></script>
+</body>
+</html>
+    

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Feature Disabled - Nimonspedia">
+    <meta name="theme-color" content="#ffffff">
+    <title>Feature Disabled - Nimonspedia</title>
+    <link rel="icon" type="image/x-icon" href="/public/favicon.ico">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            background-color: #ffffff;
+            color: #000000;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .error-code {
+            font-size: 120px;
+            font-weight: 300;
+            letter-spacing: -2px;
+            margin-bottom: 20px;
+        }
+
+        .feature-name {
+            font-size: 24px;
+            font-weight: 400;
+            margin-bottom: 15px;
+        }
+
+        .reason {
+            font-size: 16px;
+            font-weight: 400;
+            line-height: 1.6;
+            margin-bottom: 40px;
+            color: #666666;
+            max-width: 500px;
+            text-align: center;
+        }
+
+        .back-button {
+            color: #000000;
+            text-decoration: none;
+            font-size: 16px;
+            border-bottom: 1px solid #000000;
+            padding-bottom: 2px;
+            transition: opacity 0.2s;
+            background: none;
+            border: none;
+            border-bottom: 1px solid #000000;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .back-button:hover {
+            opacity: 0.6;
+        }
+
+        @media (max-width: 768px) {
+            .error-code {
+                font-size: 80px;
+            }
+
+            .feature-name {
+                font-size: 20px;
+            }
+
+            .reason {
+                font-size: 15px;
+                padding: 0 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="error-code">403</div>
+    <h1 class="feature-name" id="featureName">Feature Disabled</h1>
+    <p class="reason" id="featureReason">This feature is currently disabled.</p>
+    <button class="back-button" id="backButton" onclick="goBack()">
+        Kembali ke beranda
+    </button>
+
+    <script src="/js/config.js"></script>
+    <script src="/js/ajax-utils.js"></script>
+    <script src="/js/auth.js"></script>
+    <script>
+        (function() {
+            'use strict';
+
+            const featureDisplayNames = {
+                'checkout_enabled': 'Checkout',
+                'chat_enabled': 'Chat',
+                'auction_enabled': 'Auction'
+            };
+
+            const featureDescriptions = {
+                'checkout_enabled': 'The checkout and shopping cart features are currently unavailable.',
+                'chat_enabled': 'The chat messaging feature is currently unavailable.',
+                'auction_enabled': 'The auction bidding feature is currently unavailable.'
+            };
+
+            // Get feature from URL parameter
+            const urlParams = new URLSearchParams(window.location.search);
+            const feature = urlParams.get('feature');
+
+            if (!feature) {
+                window.location.href = '/products';
+            }
+
+            const displayName = featureDisplayNames[feature] || feature.replace(/_/g, ' ');
+            const defaultDesc = featureDescriptions[feature] || 'This feature is currently disabled.';
+
+            document.getElementById('featureName').textContent = displayName + ' Disabled';
+
+            // Fetch feature flag reason
+            checkAuth().then(function(user) {
+                if (!user) {
+                    window.location.href = '/login';
+                    return;
+                }
+
+                // Update back button based on user role
+                const backButton = document.getElementById('backButton');
+                if (user.role === 'SELLER') {
+                    backButton.onclick = function() {
+                        window.location.href = '/seller-dashboard';
+                    };
+                } else {
+                    backButton.onclick = function() {
+                        window.location.href = '/products';
+                    };
+                }
+
+                // Fetch feature flags to get the reason
+                AjaxUtils.get(API_BASE_URL + '/user/feature-flags', {
+                    credentials: true
+                })
+                .then(function(response) {
+                    if (response.data.success && response.data.data && response.data.data.flags) {
+                        const flags = response.data.data.flags;
+                        const flagData = flags[feature];
+
+                        if (flagData && typeof flagData === 'object') {
+                            if (flagData.enabled === false && flagData.reason) {
+                                document.getElementById('featureReason').textContent = flagData.reason;
+                            } else {
+                                document.getElementById('featureReason').textContent = defaultDesc;
+                            }
+                        } else {
+                            document.getElementById('featureReason').textContent = defaultDesc;
+                        }
+                    } else {
+                        document.getElementById('featureReason').textContent = defaultDesc;
+                    }
+                })
+                .catch(function(error) {
+                    console.error('Error fetching feature flags:', error);
+                    document.getElementById('featureReason').textContent = defaultDesc;
+                });
+            }).catch(function(error) {
+                console.error('Auth error:', error);
+                window.location.href = '/login';
+            });
+
+            function goBack() {
+                checkAuth().then(function(user) {
+                    if (user && user.role === 'SELLER') {
+                        window.location.href = '/seller-dashboard';
+                    } else {
+                        window.location.href = '/products';
+                    }
+                }).catch(function() {
+                    window.location.href = '/products';
+                });
+            }
+
+            // Make goBack available globally
+            window.goBack = goBack;
+        })();
+    </script>
+</body>
+</html>

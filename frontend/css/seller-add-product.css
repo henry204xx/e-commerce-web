@@ -1,0 +1,243 @@
+@import url('seller-common.css');
+
+.form-group {
+    margin-bottom: 1.25rem;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    color: #3a3a3a;
+    margin-bottom: 0.5rem;
+}
+
+.form-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+}
+
+.form-error-msg {
+    color: #f94144;
+    font-size: 0.85rem;
+    margin-top: 0.35rem;
+    display: block;
+    min-height: 1.2em;
+}
+
+/* --- Image Upload --- */
+.image-upload-box {
+    border: 2px dashed #d9d9d9;
+    border-radius: 12px;
+    padding: 2rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+    background-color: #f9fdf9;
+}
+.image-upload-box:hover {
+    border-color: #03ac0e;
+    background-color: #f4fbf4;
+}
+.image-upload-box span {
+    color: #5c5c5c;
+    font-weight: 500;
+}
+.image-upload-box input[type="file"] {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.image-preview-container {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+}
+#imagePreview {
+    max-width: 200px;
+    max-height: 200px;
+    width: auto;
+    height: auto;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 1px solid #e5e5e5;
+}
+
+/* --- Quill Editor --- */
+.quill-editor {
+    background-color: #ffffff;
+    border-radius: 12px;
+    border: 1px solid #d9d9d9;
+}
+.quill-editor.input-error .ql-toolbar,
+.quill-editor.input-error .ql-container {
+    border-color: #f94144;
+}
+.quill-editor .ql-toolbar {
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+    border: none;
+    border-bottom: 1px solid #d9d9d9;
+    background-color: #fafafa;
+}
+.quill-editor .ql-container {
+    border: none;
+    border-bottom-left-radius: 12px;
+    border-bottom-right-radius: 12px;
+    font-family: inherit;
+    min-height: 160px;
+    max-height: 320px;
+    overflow-y: auto;
+}
+.quill-editor .ql-editor {
+    min-height: 160px;
+    max-height: 320px;
+    overflow-y: auto;
+    overflow-wrap: break-word;
+}
+.quill-editor:focus-within {
+    border-color: #03ac0e;
+    box-shadow: 0 0 0 3px rgba(3, 172, 14, 0.15);
+}
+
+/* --- Form Actions --- */
+.form-actions {
+    margin-top: 1.5rem;
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+}
+.seller-primary-btn .btn-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.seller-loading-spinner-small {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    border-left-color: #ffffff;
+    animation: sellerSpin 0.9s linear infinite;
+}
+
+/* --- Toast Notification --- */
+.toast {
+    position: fixed;
+    top: 2rem;
+    right: 2rem;
+    padding: 1rem 1.5rem;
+    border-radius: 12px;
+    color: white;
+    font-weight: 600;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    z-index: 1000;
+    opacity: 0;
+    transform: translateY(-20px);
+    transition: all 0.3s ease-out;
+}
+.toast:not(.seller-hidden) {
+    opacity: 1;
+    transform: translateY(0);
+}
+.toast.success {
+    background-color: #03ac0e;
+}
+.toast.error {
+    background-color: #f94144;
+}
+
+/* --- Modal Styles --- */
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(17, 17, 17, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    z-index: 1000;
+    overflow-y: auto;
+}
+
+.modal {
+    background-color: #ffffff;
+    border-radius: 18px;
+    max-width: 500px;
+    width: 100%;
+    box-shadow: 0 20px 60px rgba(17, 17, 17, 0.15);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    z-index: 1001;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.modal-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin: 0;
+    color: #1c1c1c;
+}
+
+.modal-close {
+    background: none;
+    border: none;
+    font-size: 2rem;
+    color: #999;
+    cursor: pointer;
+    line-height: 1;
+    padding: 0;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-close:hover {
+    color: #333;
+}
+
+.modal-body {
+    padding: 1.5rem;
+}
+
+.modal-body p {
+    margin: 0;
+    color: #4a4a4a;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    padding: 1.25rem 1.5rem;
+    border-top: 1px solid #e5e5e5;
+}
+
+.modal-footer .seller-outline-btn {
+    padding: 0.6rem 1.15rem;
+    font-weight: 500;
+    border-radius: 10px;
+}
+
+.modal-footer .seller-primary-btn {
+    padding: 0.6rem 1.25rem;
+    border-radius: 10px;
+}
