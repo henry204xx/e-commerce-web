@@ -28,7 +28,7 @@ services:
       start_period: 30s
 
   # ============================================
-  # PHP Backend (Milestone 1 + API)
+  # PHP Backend
   # ============================================
   backend-php-app:
     build:

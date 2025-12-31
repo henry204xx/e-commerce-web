@@ -60,12 +60,12 @@
 ### Installations and Running the Application
 1. Clone this repo
    ```bash
-   git clone https://github.com/Labpro-22/milestone-1-tugas-besar-if-3110-web-based-development-k02-02.git
+   git clone https://github.com/henry204xx/e-commerce-web.git
    ```
 
 2. Navigate to the cloned repository.
    ```bash
-   cd milestone-1-tugas-besar-if-3110-web-based-development-k02-02
+   cd e-commerce-web
    ```
    
 3. To run the program with docker, do this first:
